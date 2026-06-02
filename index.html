@@ -1,43 +1,40 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AI Audit Checklist for E-Commerce Brands | X Scale</title>
-  <meta name="description" content="An interactive AI audit checklist for ecommerce brands by X Scale." />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X Scale Ecommerce AI Implementation Guide</title>
+  <meta name="description" content="A premium ecommerce AI implementation guide and operator playbook from X Scale and AgenticOS.">
   <style>
     :root {
-      --black: #050505;
-      --ink: #121212;
-      --white: #ffffff;
+      --ink: #10141f;
+      --muted: #5d687d;
+      --soft: #edf6ff;
       --paper: #f8fbff;
-      --soft: #eaf2ff;
-      --muted: #59657a;
-      --line: rgba(18,18,18,.11);
+      --white: #ffffff;
+      --line: rgba(16, 20, 31, .12);
       --dark: #050816;
-      --dark-2: #0b1226;
+      --navy: #0b1226;
       --cyan: #38bdf8;
       --blue: #2563eb;
-      --royal: #1d4ed8;
       --violet: #8b5cf6;
-      --pink: #EC4899;
-      --warn: #F59E0B;
-      --danger: #FF3333;
-      --radius: 28px;
-      --shadow: 0 24px 80px rgba(15,23,36,.14);
-      --grad: linear-gradient(120deg, var(--cyan), var(--blue) 48%, var(--violet));
+      --green: #14b8a6;
+      --amber: #f59e0b;
+      --rose: #e11d48;
+      --radius: 8px;
+      --shadow: 0 22px 70px rgba(15, 23, 42, .14);
+      --grad: linear-gradient(120deg, #38bdf8, #2563eb 55%, #8b5cf6);
     }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: Inter, Montserrat, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background:
-        radial-gradient(circle at 82% 0%, rgba(37,99,235,.20), transparent 34%),
-        radial-gradient(circle at 8% 18%, rgba(56,189,248,.18), transparent 30%),
-        linear-gradient(180deg, #f8fbff 0%, #ffffff 42%, #eaf2ff 100%);
-      line-height: 1.45;
+        linear-gradient(180deg, #f8fbff 0%, #ffffff 36%, #eef7ff 100%);
+      line-height: 1.5;
     }
     a { color: inherit; text-decoration: none; }
     button { font: inherit; }
@@ -45,1794 +42,1589 @@
       width: min(1180px, calc(100% - 36px));
       margin: 0 auto;
     }
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: .22em;
+      font-size: 11px;
+      font-weight: 900;
+    }
+    .muted { color: var(--muted); }
     .nav {
       position: sticky;
+      z-index: 30;
       top: 14px;
-      z-index: 20;
-      margin: 14px auto 0;
-      width: min(980px, calc(100% - 28px));
-      border: 1px solid rgba(255,255,255,.55);
-      background: rgba(255,255,255,.68);
-      backdrop-filter: blur(18px);
-      border-radius: 999px;
-      box-shadow: 0 18px 60px rgba(15,23,36,.16);
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 18px;
-      padding: 11px 14px 11px 22px;
+      width: min(1020px, calc(100% - 28px));
+      margin: 14px auto 0;
+      padding: 10px 12px 10px 18px;
+      border: 1px solid rgba(255, 255, 255, .7);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .78);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 18px 60px rgba(15, 23, 42, .14);
     }
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 12px;
-      font-weight: 900;
-      letter-spacing: .02em;
+      gap: 10px;
+      font-weight: 950;
+      letter-spacing: .01em;
     }
     .xmark {
-      width: 36px;
-      height: 36px;
-      border-radius: 999px;
+      width: 34px;
+      height: 34px;
       display: grid;
       place-items: center;
-      color: var(--black);
-      font-size: 23px;
+      border-radius: 50%;
+      color: var(--white);
+      background: var(--dark);
       font-weight: 950;
     }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
-      color: rgba(18,18,18,.72);
+      gap: 20px;
+      color: rgba(16, 20, 31, .68);
       font-size: 12px;
-      letter-spacing: .12em;
-      text-transform: uppercase;
       font-weight: 850;
+      letter-spacing: .11em;
+      text-transform: uppercase;
     }
     .nav-cta {
-      border: 0;
       border-radius: 999px;
-      background: linear-gradient(135deg, rgba(56,189,248,.98), rgba(37,99,235,.9) 60%, rgba(139,92,246,.86));
-      color: var(--black);
+      padding: 11px 18px;
+      color: var(--white);
       font-weight: 900;
-      padding: 12px 22px;
-      box-shadow: 0 14px 34px rgba(37,99,235,.28);
+      background: var(--grad);
+      box-shadow: 0 14px 34px rgba(37, 99, 235, .28);
     }
     .hero {
       position: relative;
-      margin-top: 28px;
-      min-height: 680px;
-      border-radius: 40px;
       overflow: hidden;
+      min-height: 690px;
+      margin-top: 28px;
+      border-radius: 28px;
       color: var(--white);
-      background:
-        linear-gradient(90deg, rgba(5,8,22,.97) 0%, rgba(8,19,46,.92) 43%, rgba(37,99,235,.32) 74%, rgba(219,234,254,.74) 100%),
-        radial-gradient(circle at 70% 30%, rgba(56,189,248,.32), transparent 38%),
-        linear-gradient(180deg, #050816, #0b1226);
+      background: #050816;
       box-shadow: var(--shadow);
     }
-    .hero:before {
-      content: "";
+    .hero-visual {
       position: absolute;
       inset: 0;
-      opacity: .16;
-      background-image:
-        linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
-      background-size: 70px 70px;
-      mask-image: radial-gradient(circle at 50% 50%, #000, transparent 80%);
+      z-index: 0;
     }
-    .hero:after {
-      content: "";
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center right;
+      filter: saturate(1.06) contrast(1.04);
+    }
+    .hero-overlay {
       position: absolute;
       inset: 0;
-      opacity: .34;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
-      mix-blend-mode: overlay;
-    }
-    .hero-inner {
-      position: relative;
       z-index: 1;
-      padding: 96px 72px 62px;
-      max-width: 830px;
+      background:
+        linear-gradient(90deg, rgba(5, 8, 22, .98) 0%, rgba(5, 8, 22, .93) 36%, rgba(5, 8, 22, .68) 62%, rgba(5, 8, 22, .22) 100%),
+        linear-gradient(180deg, rgba(5, 8, 22, .10), rgba(5, 8, 22, .76));
     }
-    .eyebrow {
-      text-transform: uppercase;
-      color: var(--cyan);
-      font-size: 12px;
-      font-weight: 900;
-      letter-spacing: .32em;
-      margin-bottom: 22px;
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 720px) minmax(290px, 1fr);
+      gap: 26px;
+      min-height: inherit;
+      padding: 78px 58px 42px;
+      align-items: end;
     }
     h1 {
-      margin: 0;
-      font-size: clamp(48px, 7vw, 92px);
-      line-height: .92;
-      letter-spacing: -.04em;
       max-width: 760px;
+      margin: 0;
+      font-size: clamp(44px, 6vw, 82px);
+      line-height: .95;
+      letter-spacing: -.04em;
     }
     .gradient-text {
       background: var(--grad);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      white-space: nowrap;
     }
     .hero-copy {
-      margin: 28px 0 0;
-      max-width: 760px;
-      color: rgba(255,255,255,.68);
+      max-width: 680px;
+      margin: 24px 0 0;
+      color: rgba(255, 255, 255, .74);
       font-size: clamp(18px, 2vw, 22px);
     }
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 36px;
+      gap: 12px;
+      margin-top: 30px;
     }
     .button {
-      border-radius: 999px;
-      padding: 15px 22px;
-      border: 1px solid rgba(255,255,255,.18);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
+      min-height: 50px;
+      border: 1px solid rgba(255, 255, 255, .17);
+      border-radius: 999px;
+      padding: 13px 18px;
       font-weight: 900;
-      min-height: 52px;
       cursor: pointer;
     }
     .button.primary {
       border: 0;
       color: var(--white);
-      background: linear-gradient(135deg, rgba(56,189,248,.98), rgba(37,99,235,.94) 62%, rgba(139,92,246,.88));
-      box-shadow: 0 16px 42px rgba(37,99,235,.32);
+      background: var(--grad);
+      box-shadow: 0 16px 42px rgba(37, 99, 235, .32);
     }
     .button.secondary {
       color: var(--white);
-      background: rgba(255,255,255,.12);
+      background: rgba(255, 255, 255, .11);
       backdrop-filter: blur(10px);
     }
-    .signal-row {
+    .hero-signals {
       display: flex;
       flex-wrap: wrap;
-      gap: 18px;
-      color: rgba(255,255,255,.44);
-      font-size: 13px;
-      margin-top: 82px;
-    }
-    .signal-row span {
-      display: inline-flex;
       gap: 10px;
-      align-items: center;
+      margin-top: 54px;
+      color: rgba(255, 255, 255, .68);
+      font-size: 13px;
     }
-    .signal-row span:before {
+    .hero-signals span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(255, 255, 255, .13);
+      border-radius: 999px;
+      padding: 8px 11px;
+      background: rgba(255, 255, 255, .07);
+    }
+    .hero-signals span:before {
       content: "";
-      width: 5px;
-      height: 5px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: var(--cyan);
-      opacity: .7;
+      box-shadow: 0 0 18px rgba(56, 189, 248, .74);
     }
     .hero-panel {
-      position: absolute;
-      z-index: 2;
-      right: 44px;
-      bottom: 44px;
-      width: min(380px, calc(100% - 80px));
-      border: 1px solid rgba(255,255,255,.16);
-      background: rgba(10,16,32,.68);
+      align-self: end;
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 18px;
+      padding: 20px;
+      background: rgba(7, 13, 30, .72);
       backdrop-filter: blur(18px);
-      border-radius: 26px;
-      padding: 22px;
     }
-    .mini-meter {
-      height: 10px;
-      border-radius: 999px;
-      background: rgba(255,255,255,.12);
-      overflow: hidden;
-      margin: 16px 0;
+    .hero-panel h2 {
+      margin: 0;
+      font-size: 25px;
+      line-height: 1.06;
+      letter-spacing: -.03em;
     }
-    .mini-meter > div {
-      width: 0%;
-      height: 100%;
-      background: var(--grad);
-      transition: width .35s ease;
-    }
-    .hero-panel strong {
-      display: block;
-      font-size: 42px;
-      line-height: 1;
-    }
-    .hero-panel p {
-      color: rgba(255,255,255,.64);
-      margin: 8px 0 0;
-    }
-    .stack-map {
+    .system-stack {
       display: grid;
-      gap: 8px;
+      gap: 10px;
       margin-top: 18px;
     }
-    .stack-node {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    .stack-row {
+      display: grid;
+      grid-template-columns: 34px 1fr;
       gap: 12px;
-      border: 1px solid rgba(255,255,255,.12);
-      background: rgba(255,255,255,.06);
-      border-radius: 15px;
-      padding: 10px 12px;
-      color: rgba(255,255,255,.78);
-      font-size: 13px;
-      font-weight: 800;
+      align-items: center;
+      border: 1px solid rgba(255, 255, 255, .11);
+      border-radius: 12px;
+      padding: 12px;
+      background: rgba(255, 255, 255, .07);
     }
-    .stack-node span {
+    .stack-icon {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, .32), rgba(139, 92, 246, .24));
       color: var(--cyan);
-      font-size: 11px;
-      letter-spacing: .12em;
-      text-transform: uppercase;
+      font-weight: 950;
     }
-    .stack-arrow {
-      color: rgba(255,255,255,.38);
-      text-align: center;
-      font-weight: 900;
-      line-height: 1;
-    }
-    .sticky-score {
+    .stack-row b { display: block; }
+    .stack-row span { color: rgba(255, 255, 255, .62); font-size: 13px; }
+    .pulse {
       position: sticky;
-      top: 94px;
-      z-index: 19;
-      margin: -42px auto 28px;
-      width: min(1060px, calc(100% - 36px));
-      border: 1px solid rgba(255,255,255,.56);
-      background: rgba(255,255,255,.82);
-      backdrop-filter: blur(16px);
-      border-radius: 26px;
-      box-shadow: 0 18px 60px rgba(15,23,36,.13);
+      top: 92px;
+      z-index: 25;
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 18px;
       align-items: center;
+      width: min(1060px, calc(100% - 36px));
+      margin: -34px auto 34px;
       padding: 16px;
+      border: 1px solid rgba(255, 255, 255, .72);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .86);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 18px 60px rgba(15, 23, 42, .13);
     }
-    .score-left {
+    .pulse-main {
       display: grid;
       grid-template-columns: auto 1fr;
       gap: 14px;
       align-items: center;
     }
-    .score-number {
-      width: 72px;
-      height: 72px;
-      border-radius: 20px;
+    .pulse-number {
+      width: 70px;
+      height: 70px;
       display: grid;
       place-items: center;
+      border-radius: 16px;
       color: var(--white);
       background: linear-gradient(135deg, var(--dark), var(--blue));
-      font-size: 28px;
+      font-size: 25px;
       font-weight: 950;
     }
-    .meter {
-      height: 12px;
-      border-radius: 999px;
-      background: #e7edf5;
-      overflow: hidden;
-      margin-top: 8px;
-    }
-    .meter-fill {
-      width: 0%;
-      height: 100%;
-      background: var(--grad);
-      transition: width .35s ease;
-    }
-    .score-title {
+    .pulse-title {
       font-weight: 950;
       font-size: 18px;
     }
-    .score-note {
+    .pulse-note {
       color: var(--muted);
       font-size: 14px;
       margin-top: 3px;
     }
-    .score-actions {
+    .meter {
+      height: 10px;
+      overflow: hidden;
+      margin-top: 8px;
+      border-radius: 999px;
+      background: #e4edf8;
+    }
+    .meter span {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: var(--grad);
+      transition: width .28s ease;
+    }
+    .pulse-actions {
       display: flex;
-      gap: 10px;
       flex-wrap: wrap;
       justify-content: flex-end;
+      gap: 10px;
     }
     .chip-button {
       border: 1px solid var(--line);
-      background: var(--white);
       border-radius: 999px;
-      padding: 11px 14px;
+      padding: 10px 13px;
+      background: var(--white);
+      color: var(--ink);
       font-weight: 850;
       cursor: pointer;
     }
     .chip-button.active {
+      color: var(--white);
+      border-color: transparent;
       background: var(--dark);
-      color: var(--white);
     }
-    .intro-grid {
-      display: grid;
-      grid-template-columns: 1.1fr .9fr;
-      gap: 22px;
-      margin-top: 28px;
-    }
-    .card {
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,.86);
-      border-radius: var(--radius);
-      box-shadow: 0 18px 60px rgba(15,23,36,.08);
-      padding: 28px;
-    }
-    .card h2, .card h3 { margin: 0; letter-spacing: -.03em; }
-    .card h2 { font-size: 34px; line-height: 1.05; }
-    .card h3 { font-size: 22px; }
-    .muted { color: var(--muted); }
-    .how-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 18px;
-    }
-    .score-chip {
-      border-radius: 20px;
-      background: var(--soft);
-      padding: 18px;
-    }
-    .score-chip b {
-      display: block;
-      font-size: 28px;
-      background: var(--grad);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 6px;
-    }
-    .education {
-      display: grid;
-      gap: 12px;
-    }
-    details.edu {
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: var(--white);
-      overflow: hidden;
-    }
-    details.edu summary {
-      cursor: pointer;
-      padding: 16px 18px;
-      font-weight: 900;
-      display: flex;
-      justify-content: space-between;
-      gap: 14px;
-    }
-    details.edu summary::-webkit-details-marker { display: none; }
-    details.edu summary:after {
-      content: "+";
-      color: var(--blue);
-      font-size: 22px;
-      line-height: 1;
-    }
-    details.edu[open] summary:after { content: "-"; }
-    details.edu p {
-      margin: 0;
-      padding: 0 18px 18px;
-      color: var(--muted);
-    }
-    .idea-lab {
-      position: relative;
-      overflow: hidden;
-      margin: 28px 0 10px;
-      border-radius: 34px;
-      border: 1px solid rgba(37,99,235,.24);
-      color: var(--white);
-      background:
-        radial-gradient(circle at 86% 16%, rgba(56,189,248,.28), transparent 32%),
-        radial-gradient(circle at 12% 82%, rgba(139,92,246,.18), transparent 34%),
-        linear-gradient(135deg, #050816, #0b1226 58%, #172554);
-      box-shadow: var(--shadow);
-      padding: 32px;
-    }
-    .idea-lab:before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      opacity: .18;
-      background-image:
-        linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
-      background-size: 44px 44px;
-      mask-image: linear-gradient(90deg, #000, transparent 85%);
-    }
-    .idea-lab > * {
-      position: relative;
-      z-index: 1;
-    }
-    .lab-top {
+    .intro {
       display: grid;
       grid-template-columns: .9fr 1.1fr;
-      gap: 24px;
-      align-items: end;
+      gap: 22px;
+      margin-top: 22px;
     }
-    .lab-top h2 {
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 26px;
+      background: rgba(255, 255, 255, .9);
+      box-shadow: 0 18px 60px rgba(15, 23, 42, .08);
+    }
+    .panel h2, .panel h3 {
       margin: 0;
-      font-size: clamp(34px, 4vw, 58px);
-      line-height: .96;
+      letter-spacing: -.03em;
+      line-height: 1.06;
+    }
+    .panel h2 { font-size: clamp(30px, 4vw, 46px); }
+    .panel h3 { font-size: 24px; }
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .principle {
+      border: 1px solid #dce8f6;
+      border-radius: 14px;
+      padding: 16px;
+      background: var(--paper);
+    }
+    .principle b {
+      display: block;
+      margin-bottom: 6px;
+    }
+    .principle span { color: var(--muted); font-size: 14px; }
+    .map {
+      display: grid;
+      gap: 10px;
+    }
+    .map-step {
+      display: grid;
+      grid-template-columns: 38px 1fr;
+      gap: 12px;
+      align-items: start;
+      border: 1px solid #dce8f6;
+      border-radius: 14px;
+      padding: 15px;
+      background: #fff;
+    }
+    .map-step i {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      color: var(--white);
+      font-style: normal;
+      font-weight: 950;
+      background: var(--grad);
+    }
+    .map-step b { display: block; }
+    .map-step span { color: var(--muted); font-size: 14px; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 22px;
+      margin: 46px 0 18px;
+    }
+    .section-head h2 {
+      max-width: 720px;
+      margin: 0;
+      font-size: clamp(34px, 4vw, 56px);
+      line-height: .98;
       letter-spacing: -.04em;
     }
-    .lab-top p {
-      color: rgba(255,255,255,.65);
-      margin: 12px 0 0;
-      font-size: 16px;
+    .section-head p {
+      max-width: 470px;
+      margin: 0;
+      color: var(--muted);
     }
-    .lab-controls {
+    .filters {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      justify-content: flex-end;
+      margin: 0 0 18px;
     }
-    .lab-btn {
-      border: 1px solid rgba(255,255,255,.14);
+    .filter-btn {
+      border: 1px solid var(--line);
       border-radius: 999px;
-      background: rgba(255,255,255,.08);
-      color: rgba(255,255,255,.78);
-      padding: 12px 15px;
-      font-weight: 900;
+      background: var(--white);
+      padding: 10px 14px;
+      color: var(--muted);
+      font-weight: 850;
       cursor: pointer;
     }
-    .lab-btn.active {
+    .filter-btn.active {
       color: var(--white);
-      border-color: rgba(56,189,248,.52);
-      background: linear-gradient(135deg, rgba(56,189,248,.28), rgba(37,99,235,.22));
-      box-shadow: 0 0 0 4px rgba(37,99,235,.12);
+      border-color: transparent;
+      background: var(--dark);
     }
-    .lab-result {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-top: 24px;
-    }
-    .lab-card {
-      border: 1px solid rgba(255,255,255,.12);
-      background: rgba(255,255,255,.07);
-      border-radius: 22px;
-      padding: 20px;
-      backdrop-filter: blur(12px);
-    }
-    .lab-card h3 {
-      margin: 0 0 10px;
-      font-size: 24px;
-      letter-spacing: -.03em;
-    }
-    .lab-card p {
-      color: rgba(255,255,255,.68);
-      margin: 0;
-    }
-    .lab-list {
-      display: grid;
-      gap: 9px;
-      margin-top: 14px;
-    }
-    .lab-pill {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      border-radius: 14px;
-      background: rgba(255,255,255,.08);
-      padding: 10px 12px;
-      color: rgba(255,255,255,.78);
-      font-size: 14px;
-    }
-    .lab-pill:before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: var(--cyan);
-      box-shadow: 0 0 18px rgba(56,189,248,.76);
-      flex: 0 0 auto;
-    }
-    .section-tools {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      margin: 38px 0 16px;
-    }
-    .section-tools h2 {
-      margin: 0;
-      font-size: 40px;
-      letter-spacing: -.04em;
-    }
-    .audit-grid {
+    .wins {
       display: grid;
       gap: 18px;
     }
-    .audit-section {
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,.9);
-      border-radius: var(--radius);
-      box-shadow: 0 18px 60px rgba(15,23,36,.08);
+    .win-card {
       overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, .94);
+      box-shadow: 0 18px 60px rgba(15, 23, 42, .08);
     }
-    .audit-head {
-      padding: 24px;
+    .win-card.hidden { display: none; }
+    .win-head {
       display: grid;
       grid-template-columns: auto 1fr auto;
       gap: 16px;
-      align-items: center;
-      border-bottom: 1px solid rgba(18,18,18,.08);
+      align-items: start;
+      padding: 22px;
+      border-bottom: 1px solid rgba(16, 20, 31, .08);
+      background: linear-gradient(135deg, #ffffff, #f1f8ff);
     }
-    .num {
-      width: 50px;
-      height: 50px;
-      border-radius: 16px;
+    .win-num {
+      width: 48px;
+      height: 48px;
       display: grid;
       place-items: center;
-      font-weight: 950;
+      border-radius: 14px;
       color: var(--white);
-      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      font-weight: 950;
+      background: var(--grad);
     }
-    .audit-head h3 {
+    .win-head h3 {
       margin: 0;
-      font-size: 27px;
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.04;
       letter-spacing: -.03em;
     }
-    .audit-sub {
-      color: var(--muted);
-      margin-top: 3px;
-    }
-    .section-score {
-      min-width: 118px;
-      text-align: right;
-      color: var(--muted);
-      font-weight: 850;
-      font-size: 14px;
-    }
-    .section-bar {
-      height: 8px;
-      background: #e8eef7;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 8px;
-    }
-    .section-bar span {
-      display: block;
-      height: 100%;
-      width: 0;
-      background: var(--grad);
-      transition: width .25s ease;
-    }
-    .audit-body {
-      padding: 18px 24px 24px;
-      display: grid;
-      grid-template-columns: 1fr 290px;
-      gap: 20px;
-      align-items: start;
-    }
-    .items {
-      display: grid;
-      gap: 11px;
-    }
-    .audit-item {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 14px;
-      align-items: center;
-      border: 1px solid rgba(18,18,18,.08);
-      border-radius: 16px;
-      padding: 13px 14px;
-      background: var(--paper);
-    }
-    .audit-item.hidden-gap { display: none; }
-    .item-text {
-      font-weight: 650;
-    }
-    .score-buttons {
-      display: grid;
-      grid-template-columns: repeat(3, 38px);
-      gap: 6px;
-    }
-    .score-btn {
-      border: 1px solid rgba(18,18,18,.1);
-      background: var(--white);
-      color: var(--muted);
-      border-radius: 12px;
-      min-height: 34px;
-      font-weight: 950;
-      cursor: pointer;
-    }
-    .score-btn:hover { border-color: var(--blue); color: var(--blue); }
-    .score-btn.selected {
-      color: var(--white);
-      background: linear-gradient(135deg, var(--blue), var(--violet));
-      border-color: transparent;
-    }
-    .side-note {
-      border-radius: 20px;
-      padding: 18px;
-      background:
-        linear-gradient(135deg, rgba(56,189,248,.12), rgba(37,99,235,.09)),
-        var(--soft);
-      border: 1px solid rgba(37,99,235,.16);
-    }
-    .side-note strong {
-      display: block;
-      margin-bottom: 8px;
-    }
-    .side-note p {
-      color: var(--muted);
-      margin: 0 0 14px;
-      font-size: 14px;
-    }
-    .mini-label {
-      color: var(--blue);
-      text-transform: uppercase;
-      letter-spacing: .12em;
-      font-size: 11px;
-      font-weight: 950;
-      margin-bottom: 8px;
-    }
-    .recommendation {
-      margin-top: 26px;
-      display: grid;
-      grid-template-columns: .95fr 1.05fr;
-      gap: 22px;
-    }
-    .result-card {
-      border-radius: 32px;
-      padding: 30px;
-      color: var(--white);
-      background:
-        radial-gradient(circle at 80% 20%, rgba(56,189,248,.22), transparent 34%),
-        linear-gradient(135deg, var(--dark), #0f172a 55%, #1e1b4b);
-      box-shadow: var(--shadow);
-    }
-    .result-card h2 {
-      margin: 0;
-      font-size: 38px;
-      letter-spacing: -.04em;
-      line-height: 1;
-    }
-    .result-card p { color: rgba(255,255,255,.68); }
-    .priority-list {
-      display: grid;
-      gap: 10px;
-      margin-top: 16px;
-    }
-    .priority {
+    .tag-row {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      border: 1px solid rgba(255,255,255,.1);
-      background: rgba(255,255,255,.06);
-      border-radius: 16px;
-      padding: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
     }
-    .planner {
-      border: 1px solid var(--line);
-      background: var(--white);
-      border-radius: 32px;
-      padding: 30px;
-      box-shadow: 0 18px 60px rgba(15,23,36,.08);
+    .tag {
+      border-radius: 999px;
+      padding: 6px 9px;
+      color: #1e3a8a;
+      background: #dbeafe;
+      font-size: 12px;
+      font-weight: 850;
     }
-    .planner-grid {
+    .readiness {
+      min-width: 230px;
+      text-align: right;
+    }
+    .readiness-label {
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .ready-buttons {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 16px;
+      gap: 6px;
     }
-    .plan-box {
-      min-height: 210px;
-      border: 1px dashed rgba(18,18,18,.2);
-      border-radius: 18px;
-      padding: 16px;
+    .ready-btn {
+      min-height: 34px;
+      border: 1px solid rgba(16, 20, 31, .11);
+      border-radius: 10px;
+      background: #fff;
       color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
     }
-    .plan-box b {
-      color: var(--ink);
-      display: block;
-      margin-bottom: 12px;
+    .ready-btn.selected[data-value="0"] {
+      color: #fff;
+      border-color: transparent;
+      background: var(--rose);
     }
-    .line {
-      height: 1px;
-      background: rgba(18,18,18,.1);
-      margin: 14px 0;
+    .ready-btn.selected[data-value="1"] {
+      color: #111827;
+      border-color: transparent;
+      background: var(--amber);
     }
-    .cta {
-      margin: 28px 0 70px;
+    .ready-btn.selected[data-value="2"] {
+      color: #fff;
+      border-color: transparent;
+      background: var(--green);
+    }
+    .win-body {
       display: grid;
-      grid-template-columns: 1.1fr .9fr;
+      grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr);
+      gap: 18px;
+      padding: 22px;
+    }
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .play-box {
+      border: 1px solid #dce8f6;
+      border-radius: 14px;
+      padding: 15px;
+      background: var(--paper);
+    }
+    .play-box b {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--ink);
+    }
+    .play-box p, .play-box ul {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .play-box ul {
+      display: grid;
+      gap: 6px;
+      padding-left: 18px;
+    }
+    .example {
+      display: grid;
+      gap: 12px;
+    }
+    .example-output {
+      border: 1px solid rgba(37, 99, 235, .18);
+      border-radius: 16px;
+      padding: 18px;
+      background:
+        linear-gradient(135deg, rgba(56, 189, 248, .12), rgba(139, 92, 246, .08)),
+        #ffffff;
+    }
+    .example-output b {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: .11em;
+      font-size: 11px;
+    }
+    .example-output p {
+      margin: 0;
+      color: #334155;
+      font-weight: 650;
+    }
+    .prompt-box {
+      border-radius: 16px;
+      padding: 16px;
+      color: rgba(255, 255, 255, .82);
+      background:
+        linear-gradient(135deg, var(--dark), #111827 58%, #172554);
+    }
+    .prompt-box b {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: .11em;
+      font-size: 11px;
+    }
+    .prompt-box p {
+      margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .spotlight {
+      display: grid;
+      grid-template-columns: .92fr 1.08fr;
       gap: 22px;
-      align-items: stretch;
-      border-radius: 38px;
+      margin-top: 28px;
+      border-radius: 26px;
       overflow: hidden;
       color: var(--white);
       background:
-        radial-gradient(circle at 78% 22%, rgba(56,189,248,.23), transparent 34%),
-        linear-gradient(135deg, #050816, #0b1226 52%, #172554);
+        radial-gradient(circle at 82% 14%, rgba(56, 189, 248, .28), transparent 36%),
+        linear-gradient(135deg, #050816, #0b1226 60%, #172554);
       box-shadow: var(--shadow);
     }
-    .cta-copy {
-      padding: 42px;
+    .spotlight-copy {
+      padding: 32px;
     }
+    .spotlight-copy h2 {
+      margin: 0;
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: .98;
+      letter-spacing: -.04em;
+    }
+    .spotlight-copy p {
+      color: rgba(255, 255, 255, .7);
+    }
+    .automation-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .automation-list div {
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 13px;
+      padding: 12px;
+      background: rgba(255, 255, 255, .07);
+    }
+    .automation-list b {
+      display: block;
+      margin-bottom: 4px;
+    }
+    .automation-list span {
+      color: rgba(255, 255, 255, .64);
+      font-size: 14px;
+    }
+    .approval {
+      padding: 32px;
+      background: rgba(255, 255, 255, .07);
+    }
+    .approval h3 {
+      margin: 0 0 14px;
+      font-size: 24px;
+    }
+    .approval-grid {
+      display: grid;
+      gap: 10px;
+    }
+    .approval-card {
+      border: 1px solid rgba(255, 255, 255, .13);
+      border-radius: 13px;
+      padding: 13px;
+      background: rgba(255, 255, 255, .08);
+    }
+    .approval-card b { display: block; color: var(--cyan); }
+    .approval-card span { color: rgba(255, 255, 255, .67); font-size: 14px; }
+    .seven-day {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .day {
+      min-height: 160px;
+      border: 1px solid #dce8f6;
+      border-radius: 14px;
+      padding: 14px;
+      background: #fff;
+    }
+    .day b {
+      display: block;
+      color: var(--blue);
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .day span {
+      display: block;
+      color: var(--ink);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+    .day p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .cta {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 22px;
+      margin: 32px 0 70px;
+      border-radius: 28px;
+      overflow: hidden;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 88% 18%, rgba(56, 189, 248, .28), transparent 34%),
+        linear-gradient(135deg, #050816, #0b1226 56%, #172554);
+      box-shadow: var(--shadow);
+    }
+    .cta-copy { padding: 38px; }
     .cta-copy h2 {
       margin: 0;
-      font-size: 44px;
+      font-size: clamp(34px, 4vw, 52px);
       line-height: .98;
       letter-spacing: -.04em;
     }
     .cta-copy p {
-      color: rgba(255,255,255,.66);
+      color: rgba(255, 255, 255, .69);
       font-size: 18px;
     }
     .cta-panel {
-      padding: 32px;
-      background: rgba(255,255,255,.07);
       display: grid;
       align-content: center;
       gap: 12px;
+      padding: 32px;
+      background: rgba(255, 255, 255, .07);
     }
-    .cta-panel .button {
-      width: 100%;
-    }
+    .cta-panel .button { width: 100%; }
     .footer {
+      padding: 0 0 40px;
       color: var(--muted);
       text-align: center;
       font-size: 13px;
-      padding-bottom: 40px;
     }
-    .print-only,
-    .pdf-only { display: none; }
-    .pdf-workbook,
-    .pdf-system,
-    .pdf-canvas {
-      display: none;
-    }
+    .pdf-root { display: none; }
+
     @media (max-width: 980px) {
       .nav-links { display: none; }
-      .hero { min-height: auto; }
-      .hero-inner { padding: 64px 28px 270px; }
-      .hero-panel { left: 28px; right: 28px; bottom: 28px; width: auto; }
-      .sticky-score { position: relative; top: auto; margin-top: 22px; grid-template-columns: 1fr; }
-      .intro-grid, .audit-body, .recommendation, .cta { grid-template-columns: 1fr; }
-      .lab-top, .lab-result { grid-template-columns: 1fr; }
-      .lab-controls { justify-content: flex-start; }
-      .how-grid, .planner-grid { grid-template-columns: 1fr; }
-      .audit-head { grid-template-columns: auto 1fr; }
-      .section-score { grid-column: 1 / -1; text-align: left; }
-      .audit-item { grid-template-columns: 1fr; }
-      .score-buttons { grid-template-columns: repeat(3, 1fr); }
+      .hero-grid {
+        grid-template-columns: 1fr;
+        padding: 60px 28px 28px;
+      }
+      .hero-panel { max-width: 520px; }
+      .pulse { position: relative; top: auto; grid-template-columns: 1fr; }
+      .pulse-actions { justify-content: flex-start; }
+      .intro, .win-body, .spotlight, .cta { grid-template-columns: 1fr; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 10px; }
+      .seven-day { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .readiness {
+        min-width: 0;
+        text-align: left;
+        grid-column: 1 / -1;
+      }
+      .win-head { grid-template-columns: auto 1fr; }
     }
-    @media (max-width: 620px) {
+    @media (max-width: 640px) {
       .shell { width: min(100% - 22px, 1180px); }
       .nav { width: calc(100% - 18px); }
       .nav-cta { display: none; }
-      h1 { font-size: 46px; }
-      .section-tools { display: block; }
-      .section-tools h2 { font-size: 32px; }
-      .score-left { grid-template-columns: 1fr; }
-      .score-number { width: 100%; }
+      .hero { min-height: auto; border-radius: 20px; }
+      h1 { font-size: 43px; }
+      .hero-grid { padding: 46px 22px 24px; }
+      .hero-signals { margin-top: 34px; }
+      .pulse-main { grid-template-columns: 1fr; }
+      .pulse-number { width: 100%; }
+      .principles, .workflow-grid, .seven-day { grid-template-columns: 1fr; }
+      .ready-buttons { grid-template-columns: 1fr; }
     }
-    @page {
-      size: Letter;
-      margin: .45in;
-    }
+
+    @page { size: Letter; margin: .42in; }
     @media print {
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       html, body {
-        background: #fff !important;
-        color: #121212 !important;
+        background: #ffffff !important;
       }
-      .nav, .sticky-score, .hero-actions, .score-actions, .section-tools, .cta-panel, .button.secondary, .education, .intro-grid, .idea-lab, .recommendation, .hero:before, .hero:after, .hero-panel, .lab-controls {
+      .web-only {
         display: none !important;
       }
-      .shell, .nav {
+      .pdf-root {
+        display: block !important;
+      }
+      .pdf-page {
+        display: flex;
+        flex-direction: column;
+        min-height: 9.82in;
+        break-after: page;
+        page-break-after: always;
+      }
+      .pdf-page:last-child {
+        break-after: auto;
+        page-break-after: auto;
+      }
+      .pdf-cover {
+        position: relative;
+        overflow: hidden;
+        padding: .34in;
+        border-radius: 18px;
+        color: #fff;
+        background: #050816;
+      }
+      .pdf-cover img {
+        position: absolute;
+        inset: 0;
         width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
       }
-      .hero {
-        min-height: auto;
+      .pdf-cover:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background:
+          linear-gradient(90deg, rgba(5, 8, 22, .98), rgba(5, 8, 22, .82) 54%, rgba(5, 8, 22, .34)),
+          linear-gradient(180deg, rgba(5, 8, 22, .10), rgba(5, 8, 22, .74));
+      }
+      .pdf-cover-inner {
+        position: relative;
+        z-index: 2;
+        max-width: 6.2in;
+        margin-top: auto;
+      }
+      .pdf-kicker {
+        margin: 0 0 .12in;
+        color: #67e8f9;
+        text-transform: uppercase;
+        letter-spacing: .18em;
+        font-size: 9pt;
+        font-weight: 900;
+      }
+      .pdf-cover h1 {
+        max-width: 6.8in;
+        font-size: 42pt;
+        line-height: .94;
+        letter-spacing: -.035em;
+      }
+      .pdf-cover p {
+        max-width: 5.8in;
+        color: rgba(255, 255, 255, .76);
+        font-size: 13pt;
+      }
+      .pdf-cover-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: .12in;
+        margin-top: .28in;
+      }
+      .pdf-cover-card {
+        border: 1px solid rgba(255, 255, 255, .14);
+        border-radius: 12px;
+        padding: .14in;
+        background: rgba(255, 255, 255, .08);
+      }
+      .pdf-cover-card b { display: block; font-size: 10pt; }
+      .pdf-cover-card span { color: rgba(255, 255, 255, .68); font-size: 8.5pt; }
+      .pdf-sheet {
+        border: 1px solid #dbe7f7;
         border-radius: 18px;
-        box-shadow: none;
-        background: linear-gradient(135deg, #050505, #0a1020 60%, #dff8ff) !important;
-        margin: 0 0 14px;
-      }
-      .hero-inner {
-        padding: .30in;
-      }
-      h1 {
-        font-size: 38px;
-        line-height: .96;
-        max-width: none;
-      }
-      .gradient-text {
-        background: none !important;
-        color: #2563eb !important;
-        -webkit-text-fill-color: #2563eb !important;
-      }
-      .hero-copy {
-        font-size: 14px;
-        max-width: 620px;
-      }
-      .signal-row {
-        margin-top: 22px;
-        font-size: 10px;
-      }
-      .pdf-only {
-        display: block !important;
-      }
-      .pdf-workbook,
-      .pdf-system,
-      .pdf-canvas {
-        display: block !important;
-        break-inside: avoid;
-        page-break-inside: avoid;
-        margin: 14px 0;
-        border: 1px solid #d7e2f2;
-        border-radius: 18px;
-        padding: 18px;
+        padding: .28in;
         background: #ffffff;
       }
-      .pdf-system {
-        display: none !important;
-      }
-      .pdf-workbook h2,
-      .pdf-system h2,
-      .pdf-canvas h2 {
-        margin: 0 0 8px;
-        font-size: 27px;
-        line-height: 1;
-        letter-spacing: -.02em;
-      }
-      .pdf-workbook p,
-      .pdf-system p,
-      .pdf-canvas p {
-        color: #52617a;
+      .pdf-sheet h2 {
         margin: 0;
-        font-size: 12px;
+        font-size: 27pt;
+        line-height: .98;
+        letter-spacing: -.025em;
       }
-      .pdf-card-grid,
-      .pdf-map-grid,
-      .pdf-canvas-grid {
+      .pdf-sheet p {
+        color: #53647d;
+        font-size: 10pt;
+      }
+      .pdf-grid-4 {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
-        gap: 10px;
-        margin-top: 14px;
+        gap: .12in;
+        margin-top: .22in;
       }
-      .pdf-card,
-      .pdf-map-node,
-      .pdf-canvas-box {
-        border-radius: 14px;
+      .pdf-system-card {
+        min-height: 1.45in;
         border: 1px solid #dbe7f7;
-        background: #eef5ff;
-        padding: 12px;
+        border-radius: 12px;
+        padding: .14in;
+        background: #eef6ff;
       }
-      .pdf-card b,
-      .pdf-map-node b,
-      .pdf-canvas-box b {
+      .pdf-system-card b {
         display: block;
         color: #0f172a;
-        margin-bottom: 6px;
+        margin-bottom: .04in;
+        font-size: 10pt;
       }
-      .pdf-card span,
-      .pdf-map-node span,
-      .pdf-canvas-box span {
+      .pdf-system-card span {
         color: #53647d;
-        font-size: 10px;
+        font-size: 8.8pt;
       }
-      .pdf-map-grid {
-        grid-template-columns: repeat(5, 1fr);
-        align-items: stretch;
+      .pdf-two-col,
+      .pdf-spec-grid {
+        display: grid;
+        gap: .12in;
+        margin-top: .18in;
       }
-      .pdf-map-arrow {
+      .pdf-two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+      .pdf-spec-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .pdf-rich-card,
+      .pdf-spec-card {
+        border: 1px solid #dbe7f7;
+        border-radius: 13px;
+        padding: .15in;
+        background: #ffffff;
+      }
+      .pdf-rich-card h3,
+      .pdf-spec-card h3 {
+        margin: 0 0 .08in;
+        color: #0f172a;
+        font-size: 14pt;
+        line-height: 1.05;
+      }
+      .pdf-rich-card ul,
+      .pdf-spec-card ul {
+        display: grid;
+        gap: .04in;
+        margin: 0;
+        padding-left: .18in;
+      }
+      .pdf-rich-card li,
+      .pdf-spec-card li {
+        color: #53647d;
+        font-size: 8.8pt;
+        line-height: 1.3;
+      }
+      .pdf-win {
+        border: 1px solid #dbe7f7;
+        border-radius: 18px;
+        overflow: hidden;
+        background: #ffffff;
+      }
+      .pdf-win-head {
+        display: grid;
+        grid-template-columns: .48in 1fr;
+        gap: .14in;
+        padding: .22in;
+        color: #fff;
+        background: linear-gradient(135deg, #050816, #172554 72%, #2563eb);
+      }
+      .pdf-win-num {
+        width: .42in;
+        height: .42in;
         display: grid;
         place-items: center;
-        color: #2563eb;
-        font-weight: 900;
-      }
-      .pdf-canvas-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-      .pdf-canvas-box {
-        min-height: 150px;
-      }
-      .pdf-decision-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
-        margin-top: 14px;
-      }
-      .pdf-decision-card {
-        border: 1px solid #dbe7f7;
-        border-radius: 14px;
-        background: #ffffff;
-        padding: 12px;
-      }
-      .pdf-decision-card h3 {
-        margin: 0 0 8px;
-        font-size: 18px;
-      }
-      .pdf-action-banner {
-        margin-top: 12px;
-        border-radius: 16px;
-        padding: 15px;
-        color: #fff;
-        background: linear-gradient(135deg, #050816, #172554 60%, #2563eb);
-      }
-      .pdf-action-banner b {
-        display: block;
-        font-size: 18px;
-        margin-bottom: 5px;
-      }
-      .pdf-action-banner span {
-        display: block;
-        color: rgba(255,255,255,.72);
-        font-size: 11px;
-      }
-      .pdf-mini-row {
-        display: grid;
-        grid-template-columns: 92px 1fr;
-        gap: 8px;
-        border-top: 1px solid #e3ebf7;
-        padding: 8px 0;
-        font-size: 10px;
-        color: #53647d;
-      }
-      .pdf-mini-row b {
-        color: #0f172a;
-      }
-      .pdf-guardrail {
-        display: grid;
-        gap: 7px;
-      }
-      .pdf-guardrail div {
         border-radius: 10px;
-        background: #eef5ff;
-        padding: 8px;
-        font-size: 10px;
-        color: #53647d;
+        color: #fff;
+        background: linear-gradient(135deg, #38bdf8, #8b5cf6);
+        font-weight: 950;
       }
-      .pdf-guardrail b {
-        display: block;
-        color: #2563eb;
-        margin-bottom: 2px;
+      .pdf-win h2 {
+        margin: 0;
+        font-size: 24pt;
+        line-height: 1;
+        letter-spacing: -.025em;
       }
-      .pdf-prompt-box {
-        margin-top: 12px;
-        border: 1px solid #bfdbfe;
-        border-radius: 14px;
-        background: #f8fbff;
-        padding: 12px;
+      .pdf-win-sub {
+        color: rgba(255, 255, 255, .68);
+        font-size: 10pt;
+        margin-top: .06in;
       }
-      .pdf-prompt-box h3 {
-        margin: 0 0 8px;
-        color: #0f172a;
-        font-size: 18px;
-      }
-      .pdf-prompt-box p {
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-        color: #334155;
-        font-size: 10px;
-        line-height: 1.5;
-      }
-      .pdf-line {
-        border-bottom: 1px solid #b8c9e4;
-        height: 18px;
-      }
-      .cta, .audit-body {
-        grid-template-columns: 1fr;
-      }
-      .card, .audit-section, .planner {
-        box-shadow: none;
-        break-inside: avoid;
-      }
-      .card, .planner {
-        padding: 18px;
-        border-radius: 18px;
-      }
-      .score-chip b {
-        background: none !important;
-        color: #2563eb !important;
-        -webkit-text-fill-color: #2563eb !important;
-      }
-      .card h2, .result-card h2 {
-        font-size: 26px;
-      }
-      .audit-grid {
-        gap: 12px;
-      }
-      .audit-section {
-        border-radius: 18px;
-        background: #ffffff;
-      }
-      .audit-head {
-        padding: 16px;
-        grid-template-columns: auto 1fr;
-        background: linear-gradient(135deg, #f8fbff, #eef5ff);
-      }
-      .audit-head h3 {
-        font-size: 22px;
-      }
-      .audit-body {
-        padding: 14px 16px 16px;
-        gap: 12px;
-      }
-      .section-score {
-        display: none;
-      }
-      .audit-item {
-        grid-template-columns: 24px 1fr;
-        padding: 8px 0;
-        border: 0;
-        border-bottom: 1px solid #e3ebf7;
-        border-radius: 0;
-        background: #ffffff;
-      }
-      .audit-item.print-secondary {
-        display: none;
-      }
-      .audit-item:before {
-        content: "";
-        width: 15px;
-        height: 15px;
-        border: 2px solid #2563eb;
-        border-radius: 5px;
-        margin-top: 1px;
-      }
-      .item-text {
-        font-size: 11px;
-      }
-      .score-buttons {
-        display: none !important;
-      }
-      .lane-rubric {
-        display: none !important;
-      }
-      .action-playbook {
-        display: grid !important;
+      .pdf-win-body {
+        display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 8px;
-        margin: 0 0 10px;
+        gap: .12in;
+        padding: .18in;
       }
-      .action-step {
+      .pdf-box {
         border: 1px solid #dbe7f7;
-        background: #eef5ff;
         border-radius: 12px;
-        padding: 10px;
-        color: #4b5c75;
-        font-size: 10px;
-      }
-      .action-step b {
-        color: #2563eb;
-        display: block;
-        font-size: 12px;
-        text-transform: uppercase;
-        letter-spacing: .08em;
-        margin-bottom: 4px;
-      }
-      .signals-title {
-        display: block !important;
-        margin: 7px 0 2px;
-        color: #0f172a;
-        font-size: 12px;
-        font-weight: 900;
-      }
-      .side-note {
-        display: none !important;
-        box-shadow: none;
-        border-radius: 14px;
-        padding: 12px;
+        padding: .13in;
         background: #f8fbff;
+        min-height: .78in;
+      }
+      .pdf-box b {
+        display: block;
+        margin-bottom: .04in;
+        color: #2563eb;
+        font-size: 8.6pt;
+        letter-spacing: .11em;
+        text-transform: uppercase;
+      }
+      .pdf-box span, .pdf-box li {
+        color: #4b5c75;
+        font-size: 8.9pt;
+        line-height: 1.32;
+      }
+      .pdf-box ul {
+        margin: 0;
+        padding-left: .16in;
+      }
+      .pdf-example {
+        grid-column: 1 / -1;
+        border-radius: 13px;
+        padding: .15in;
+        color: #fff;
+        background: linear-gradient(135deg, #050816, #172554 68%, #2563eb);
+      }
+      .pdf-example b {
+        display: block;
+        color: #67e8f9;
+        font-size: 8.6pt;
+        letter-spacing: .11em;
+        text-transform: uppercase;
+        margin-bottom: .05in;
+      }
+      .pdf-example span {
+        color: rgba(255, 255, 255, .78);
+        font-size: 9.3pt;
+        line-height: 1.36;
+      }
+      .pdf-plan-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: .08in;
+        margin-top: .18in;
+      }
+      .pdf-day {
+        min-height: 1.65in;
         border: 1px solid #dbe7f7;
+        border-radius: 11px;
+        padding: .12in;
+        background: #f8fbff;
       }
-      .side-note p {
-        font-size: 10px;
-        margin-bottom: 9px;
+      .pdf-day b {
+        display: block;
+        color: #2563eb;
+        font-size: 8pt;
+        text-transform: uppercase;
+        letter-spacing: .1em;
+        margin-bottom: .05in;
       }
-      .quick-print {
-        display: block !important;
-        font-size: 11px;
-        color: #4b5563;
-        border-left: 3px solid #2563eb;
-        padding: 6px 10px;
-        background: #eef4ff;
-        border-radius: 0 8px 8px 0;
-        margin-top: 8px;
-      }
-      .workshop-notes {
-        display: grid !important;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 8px;
-        margin-top: 10px;
-      }
-      .note-box {
-        border: 1px solid #dbe7f7;
-        border-radius: 12px;
-        min-height: 74px;
-        padding: 9px;
-        font-size: 10px;
-        color: #53647d;
-      }
-      .note-box b {
+      .pdf-day span {
+        display: block;
         color: #0f172a;
-        display: block;
-        margin-bottom: 8px;
+        font-weight: 850;
+        font-size: 9pt;
+        line-height: 1.18;
+        margin-bottom: .05in;
       }
-      .result-card {
-        box-shadow: none;
-        border-radius: 20px;
-        padding: 20px;
-        break-inside: avoid;
+      .pdf-day p {
+        margin: 0;
+        font-size: 7.8pt;
+        line-height: 1.25;
       }
-      .planner-grid {
-        grid-template-columns: repeat(3, 1fr);
+      .pdf-cta {
+        margin-top: .18in;
+        border-radius: 16px;
+        padding: .22in;
+        color: #fff;
+        background: linear-gradient(135deg, #050816, #172554 62%, #2563eb);
       }
-      .plan-box {
-        min-height: 145px;
-        font-size: 11px;
+      .pdf-cta h2 {
+        color: #fff;
       }
-      .cta {
-        display: block;
-        box-shadow: none;
-        border-radius: 20px;
-        margin-bottom: 10px;
+      .pdf-cta a {
+        color: #67e8f9;
+        text-decoration: none;
       }
-      .cta-copy {
-        padding: 24px;
-      }
-      .cta-copy h2 {
-        font-size: 29px;
-      }
-      .cta-copy p {
-        font-size: 13px;
-      }
-      .print-only {
-        display: block;
+      .pdf-footer {
+        margin-top: auto;
+        color: #667085;
+        font-size: 8pt;
       }
     }
   </style>
 </head>
 <body>
-  <nav class="nav" aria-label="Audit navigation">
-    <a class="brand" href="#top" aria-label="X Scale audit home">
-      <span class="xmark">X</span>
-      <span>X Scale</span>
-    </a>
-    <div class="nav-links">
-      <a href="#score">Score</a>
-      <a href="#lab">Finder</a>
-      <a href="#audit">Audit</a>
-      <a href="#plan">Plan</a>
-      <a href="#agenticos">AgenticOS</a>
-    </div>
-    <a class="nav-cta" href="https://calendly.com/devyn-thexscale/discovery-call">Apply Now</a>
-  </nav>
+  <div class="web-only">
+    <nav class="nav" aria-label="Guide navigation">
+      <a class="brand" href="#top" aria-label="X Scale guide home">
+        <span class="xmark">X</span>
+        <span>X Scale</span>
+      </a>
+      <div class="nav-links">
+        <a href="#playbook">Wins</a>
+        <a href="#boundaries">Boundaries</a>
+        <a href="#plan">7-day plan</a>
+        <a href="#agenticos">AgenticOS</a>
+      </div>
+      <a class="nav-cta" href="https://calendly.com/devyn-thexscale/discovery-call">Book a call</a>
+    </nav>
 
-  <header class="hero shell" id="top">
-    <div class="hero-inner">
-      <div class="eyebrow">AI Audit Checklist</div>
-      <h1>Find the fastest <span class="gradient-text">AI wins</span> inside your ecommerce brand.</h1>
-      <p class="hero-copy">A hands-on audit for brands ready to move from scattered AI experiments to agent-powered acquisition, retention, operations, and growth.</p>
-      <div class="hero-actions">
-        <a class="button primary" href="#audit">Start the audit <span>↓</span></a>
-        <a class="button secondary" href="xscale-ai-audit-checklist-ecommerce.pdf">Download the workbook PDF</a>
+    <header class="hero shell" id="top">
+      <div class="hero-visual" aria-hidden="true">
+        <img src="xscale-ai-audit-hero-command-center.png" alt="">
       </div>
-      <div class="signal-row" aria-label="Trust signals">
-        <span>Powered by OpenClaw or Hermes</span>
-        <span>Secured by Nvidia NemoClaw</span>
-        <span>Built for consumer brands</span>
-      </div>
-    </div>
-    <aside class="hero-panel" aria-label="Live readiness meter">
-      <div class="eyebrow" style="margin-bottom:10px;">Live readiness</div>
-      <strong id="heroScore">0%</strong>
-      <div class="mini-meter"><div id="heroMeter"></div></div>
-      <p id="heroBand">Score the audit to see your AI readiness lane.</p>
-      <div class="stack-map" aria-label="Agent operating system visual">
-        <div class="stack-node"><b>Brand brain</b><span>Context</span></div>
-        <div class="stack-arrow">↓</div>
-        <div class="stack-node"><b>AI agent</b><span>Action</span></div>
-        <div class="stack-arrow">↓</div>
-        <div class="stack-node"><b>Shopify, Klaviyo, ads</b><span>Tools</span></div>
-      </div>
-    </aside>
-  </header>
-
-  <section class="sticky-score" id="score" aria-label="Live score panel">
-    <div class="score-left">
-      <div class="score-number" id="scoreNumber">0</div>
-      <div>
-        <div class="score-title" id="scoreTitle">Score your current AI readiness</div>
-        <div class="score-note" id="scoreNote">Choose 0, 1, or 2 on each item. The page will calculate your readiness and next best focus.</div>
-        <div class="meter"><div class="meter-fill" id="meterFill"></div></div>
-      </div>
-    </div>
-    <div class="score-actions">
-      <button class="chip-button" type="button" id="toggleGaps">Show only gaps</button>
-      <button class="chip-button" type="button" id="resetBtn">Reset</button>
-      <button class="chip-button" type="button" id="printBtn2">Print</button>
-    </div>
-  </section>
-
-  <main class="shell">
-    <section class="intro-grid">
-      <div class="card">
-        <div class="eyebrow">How this works</div>
-        <h2>Score the systems behind growth, not just the tools.</h2>
-        <p class="muted">The checklist looks at strategy, data, offers, creative, store experience, retention, support, operations, tooling, and AgenticOS readiness.</p>
-        <div class="how-grid">
-          <div class="score-chip"><b>0</b><span>Not in place</span></div>
-          <div class="score-chip"><b>1</b><span>Partially in place</span></div>
-          <div class="score-chip"><b>2</b><span>Working consistently</span></div>
-        </div>
-      </div>
-      <div class="card education">
-        <details class="edu" open>
-          <summary>Why an audit before agents?</summary>
-          <p>Agents need clean knowledge, clear permissions, and repeatable workflows. This audit finds where your brand is ready and where the operating system is still messy.</p>
-        </details>
-        <details class="edu">
-          <summary>What is an agentic workflow?</summary>
-          <p>A workflow where an AI agent can take a request, reference brand context, use approved tools, and move work forward with clear approval boundaries.</p>
-        </details>
-        <details class="edu">
-          <summary>Where AgenticOS fits</summary>
-          <p>AgenticOS is the layer that helps turn the highest-value workflows into a connected agent system instead of one-off AI prompts.</p>
-        </details>
-      </div>
-    </section>
-
-    <section class="pdf-workbook pdf-only" aria-label="PDF workbook guide">
-      <div class="eyebrow">Audit workbook</div>
-      <h2>Do not score everything first. Find one useful AI move.</h2>
-      <p>This PDF is meant to be used in a working session. Pick one lane, gather the inputs, run the starter task, then decide what gets shipped, staged, or handed to AgenticOS.</p>
-      <div class="pdf-card-grid">
-        <div class="pdf-card"><b>1. Pick a lane</b><span>Choose the bottleneck that matters this week: revenue, speed, decision quality, or ops drag.</span></div>
-        <div class="pdf-card"><b>2. Grab inputs</b><span>Pull the docs, numbers, reviews, pages, flows, or tasks the agent needs.</span></div>
-        <div class="pdf-card"><b>3. Run the move</b><span>Ask for a concrete output: briefs, gaps, test plan, page fixes, or report.</span></div>
-        <div class="pdf-card"><b>4. Decide next</b><span>Mark what to ship now, what needs approval, and what belongs in AgenticOS.</span></div>
-      </div>
-      <div class="pdf-action-banner"><b>The win: leave with one agent-ready workflow.</b><span>Not ten vague AI ideas. One workflow with inputs, output, owner, approval boundary, and next action.</span></div>
-    </section>
-
-    <section class="pdf-system pdf-only" aria-label="Agentic operating system map">
-      <div class="eyebrow">What you are building toward</div>
-      <h2>From messy inputs to a safer agentic operating system.</h2>
-      <p>The goal is not more random AI usage. The goal is a connected system where agents know the brand, use the right tools, and respect approval boundaries.</p>
-      <div class="pdf-map-grid">
-        <div class="pdf-map-node"><b>Brand brain</b><span>Offers, products, SOPs, creative rules, customer language.</span></div>
-        <div class="pdf-map-arrow">→</div>
-        <div class="pdf-map-node"><b>Agent layer</b><span>OpenClaw or Hermes workflows secured by NemoClaw.</span></div>
-        <div class="pdf-map-arrow">→</div>
-        <div class="pdf-map-node"><b>Growth tools</b><span>Shopify, Klaviyo, Google Workspace, ads, reporting.</span></div>
-      </div>
-    </section>
-
-    <section class="pdf-canvas pdf-only" aria-label="AI opportunity canvas">
-      <div class="eyebrow">Opportunity canvas</div>
-      <h2>Before scoring, name the three workflows worth caring about.</h2>
-      <p>Use this to keep the audit tied to business outcomes instead of turning it into generic AI theory.</p>
-      <div class="pdf-canvas-grid">
-        <div class="pdf-canvas-box"><b>Revenue workflow</b><span>Example: creative testing, offer iteration, email flow audit.</span><div class="pdf-line"></div><div class="pdf-line"></div><div class="pdf-line"></div></div>
-        <div class="pdf-canvas-box"><b>Speed workflow</b><span>Example: weekly reporting, brief creation, project handoffs.</span><div class="pdf-line"></div><div class="pdf-line"></div><div class="pdf-line"></div></div>
-        <div class="pdf-canvas-box"><b>Decision workflow</b><span>Example: performance summary, customer insight, test prioritization.</span><div class="pdf-line"></div><div class="pdf-line"></div><div class="pdf-line"></div></div>
-      </div>
-      <div class="pdf-decision-grid">
-        <div class="pdf-decision-card">
-          <h3>Priority filter</h3>
-          <div class="pdf-mini-row"><b>Impact</b><span>Would fixing this improve revenue, speed, accuracy, or customer experience?</span></div>
-          <div class="pdf-mini-row"><b>Frequency</b><span>Does this happen weekly or daily enough for an agent to matter?</span></div>
-          <div class="pdf-mini-row"><b>Data quality</b><span>Does the agent have trustworthy docs, numbers, examples, or customer language?</span></div>
-          <div class="pdf-mini-row"><b>Risk</b><span>Can this start as draft, analysis, or staging work before live changes?</span></div>
-        </div>
-        <div class="pdf-decision-card">
-          <h3>Agent guardrail ladder</h3>
-          <div class="pdf-guardrail">
-            <div><b>Level 1: Read and summarize</b>Safest first step. The agent finds patterns, gaps, and decisions.</div>
-            <div><b>Level 2: Draft and prepare</b>The agent creates briefs, copy, reports, QA notes, or staging recommendations.</div>
-            <div><b>Level 3: Execute with approval</b>The agent can make tool changes after a human approves the exact action.</div>
-            <div><b>Level 4: Autonomous routine</b>Only for low-risk repeatable tasks with clear rollback rules.</div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Ecommerce AI implementation guide</div>
+          <h1>Find the fastest <span class="gradient-text">AI wins</span> inside your ecommerce brand.</h1>
+          <p class="hero-copy">A strategic guide and operator playbook for turning messy growth work into AI-assisted workflows your team can trust, approve, and eventually automate with X Scale and AgenticOS.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#playbook">Explore the playbook</a>
+            <a class="button secondary" href="xscale-ai-audit-checklist-ecommerce.pdf">Download the strategic PDF</a>
+          </div>
+          <div class="hero-signals">
+            <span>Built for Shopify, Klaviyo, ads, support, and ops</span>
+            <span>Approval-first agent workflows</span>
+            <span>Scoring is optional</span>
           </div>
         </div>
+        <aside class="hero-panel" aria-label="Agent operating system map">
+          <div class="eyebrow">What you are building toward</div>
+          <h2>A safer ecommerce AI operating system.</h2>
+          <div class="system-stack">
+            <div class="stack-row"><div class="stack-icon">1</div><div><b>Brand brain</b><span>Products, proof, SOPs, customer language, creative rules.</span></div></div>
+            <div class="stack-row"><div class="stack-icon">2</div><div><b>Workflow agent</b><span>Analyzes, drafts, prepares, and routes work for approval.</span></div></div>
+            <div class="stack-row"><div class="stack-icon">3</div><div><b>Growth tools</b><span>Shopify, Klaviyo, ad platforms, support, Google Workspace.</span></div></div>
+            <div class="stack-row"><div class="stack-icon">4</div><div><b>Human boundaries</b><span>Budget, claims, live sends, and store changes stay approved.</span></div></div>
+          </div>
+        </aside>
       </div>
-      <div class="pdf-prompt-box">
-        <h3>Copy/paste starter prompt</h3>
-        <p>Act as my ecommerce AI growth operator. I am working on: [lane]. Using these inputs: [paste docs, metrics, reviews, links, or notes], produce: [desired output]. Do not recommend live changes unless you clearly label them as requiring approval. Give me: 1. the biggest gaps, 2. the fastest safe move, 3. the exact next three actions, 4. what data is missing, and 5. what should become an AgenticOS workflow.</p>
-      </div>
-    </section>
+    </header>
 
-    <section class="idea-lab" id="lab">
-      <div class="lab-top">
+    <section class="pulse" aria-label="Optional readiness pulse">
+      <div class="pulse-main">
+        <div class="pulse-number" id="pulseNumber">0/10</div>
         <div>
-          <div class="eyebrow">Workflow finder</div>
-          <h2>Pick the messy lane. See the first agent move.</h2>
-          <p>This turns the audit from a checklist into a working conversation: what should the agent do first, what data does it need, and what is safe to automate?</p>
-        </div>
-        <div class="lab-controls" aria-label="Choose a workflow lane">
-          <button class="lab-btn active" type="button" data-lab="acquisition">Acquisition</button>
-          <button class="lab-btn" type="button" data-lab="retention">Retention</button>
-          <button class="lab-btn" type="button" data-lab="store">Store / CRO</button>
-          <button class="lab-btn" type="button" data-lab="ops">Ops</button>
+          <div class="pulse-title" id="pulseTitle">Optional readiness pulse</div>
+          <div class="pulse-note" id="pulseNote">Mark a lane only if it helps prioritize. The guide is designed to teach the workflow first.</div>
+          <div class="meter"><span id="pulseMeter"></span></div>
         </div>
       </div>
-      <div class="lab-result">
-        <article class="lab-card">
-          <div class="mini-label">Agent workflow</div>
-          <h3 id="labTitle">Acquisition testing agent</h3>
-          <p id="labDescription">Turns customer language, offer notes, and past winners into a ranked creative test queue.</p>
-          <div class="lab-list" id="labInputs"></div>
-        </article>
-        <article class="lab-card">
-          <div class="mini-label">Safe first move</div>
-          <h3 id="labMove">Build the next 10 ad concepts.</h3>
-          <p id="labGuardrail">No live budget changes. No campaign edits. The agent prepares briefs and test logic for human approval.</p>
-          <div class="lab-list" id="labOutput"></div>
-        </article>
+      <div class="pulse-actions">
+        <button class="chip-button" type="button" id="showNeeds">Show needs work</button>
+        <button class="chip-button" type="button" id="resetPulse">Reset</button>
+        <button class="chip-button" type="button" id="printGuide">Print PDF</button>
       </div>
     </section>
 
-    <section class="section-tools" id="audit">
-      <div>
-        <div class="eyebrow">Interactive audit</div>
-        <h2>Score each lane.</h2>
-      </div>
-      <p class="muted" style="max-width:520px;">Use 0/1/2. Low scoring sections become your first AI implementation opportunities.</p>
-    </section>
-    <div class="audit-grid" id="auditGrid"></div>
-
-    <section class="recommendation" id="plan">
-      <div class="result-card">
-        <div class="eyebrow">Your priority map</div>
-        <h2 id="resultHeading">Start scoring to reveal your best AI lane.</h2>
-        <p id="resultCopy">The lowest-scoring sections will appear here so you can choose the highest-leverage first workflow.</p>
-        <div class="priority-list" id="priorityList"></div>
-      </div>
-      <div class="planner">
-        <div class="eyebrow">30-minute action plan</div>
-        <h2>Pick three gaps and turn them into work.</h2>
-        <p class="muted">Use this after the audit. For each gap, define why it matters, who owns it, and the first action.</p>
-        <div class="planner-grid">
-          <div class="plan-box"><b>Gap 1</b><div class="line"></div>Why it matters:<div class="line"></div>Owner:<div class="line"></div>First action:<div class="line"></div>Deadline:</div>
-          <div class="plan-box"><b>Gap 2</b><div class="line"></div>Why it matters:<div class="line"></div>Owner:<div class="line"></div>First action:<div class="line"></div>Deadline:</div>
-          <div class="plan-box"><b>Gap 3</b><div class="line"></div>Why it matters:<div class="line"></div>Owner:<div class="line"></div>First action:<div class="line"></div>Deadline:</div>
+    <main class="shell">
+      <section class="intro" aria-label="How to use this guide">
+        <div class="panel">
+          <div class="eyebrow">How to use it</div>
+          <h2>Do not ask, "Where can we add AI?" Ask, "Which workflow keeps costing us time, money, or speed?"</h2>
+          <p class="muted">Each playbook page shows the practical implementation pattern: what breaks, what to collect, what the agent does, what good output looks like, what must be approved, and what X Scale/AgenticOS would automate next.</p>
         </div>
-      </div>
-    </section>
+        <div class="panel">
+          <div class="eyebrow">Implementation principles</div>
+          <div class="principles">
+            <div class="principle"><b>Start with work, not tools.</b><span>The best first workflow already happens every week and has a clear business outcome.</span></div>
+            <div class="principle"><b>Use real brand inputs.</b><span>Reviews, support tickets, sales data, product proof, and SOPs beat generic prompts.</span></div>
+            <div class="principle"><b>Keep risk staged.</b><span>Agents can analyze and draft first. Live sends, budget, claims, and store changes need approval.</span></div>
+            <div class="principle"><b>Automate the loop.</b><span>The win compounds when insights feed tasks, approvals, QA, and the next weekly operating rhythm.</span></div>
+          </div>
+        </div>
+      </section>
 
-    <section class="cta" id="agenticos">
-      <div class="cta-copy">
-        <div class="eyebrow">Next step</div>
-        <h2>Turn the audit into a deployed AI operating system.</h2>
-        <p>X Scale can help map the first workflows, connect the right tools, and identify where AgenticOS would create the fastest lift for your ecommerce brand.</p>
-        <p class="print-only">Book a discovery call: https://calendly.com/devyn-thexscale/discovery-call<br>Start AgenticOS onboarding: https://onboard.tryagenticos.com/<br>Learn more: https://thexscale.com/</p>
-      </div>
-      <div class="cta-panel">
-        <a class="button primary" href="https://calendly.com/devyn-thexscale/discovery-call">Book a discovery call</a>
-        <a class="button secondary" href="https://onboard.tryagenticos.com/">Start AgenticOS onboarding</a>
-        <a class="button secondary" href="https://thexscale.com/">Visit the X Scale website</a>
-      </div>
-    </section>
-    <div class="footer">X Scale | Growth Partner for Consumer Brands | Custom AI agents powered by OpenClaw or Hermes and secured by Nvidia NemoClaw.</div>
-  </main>
+      <section class="spotlight" id="boundaries">
+        <div class="spotlight-copy">
+          <div class="eyebrow">Agent vs. human</div>
+          <h2>Give the agent the repetitive thinking. Keep the risky decisions approved.</h2>
+          <p>The first implementation should usually live in levels 1 and 2. Once the workflow is accurate, useful, and approved consistently, AgenticOS can help move routine parts into monitored execution.</p>
+          <div class="automation-list">
+            <div><b>Level 1: Read and summarize</b><span>Performance briefs, VOC summaries, page gaps, support themes.</span></div>
+            <div><b>Level 2: Draft and prepare</b><span>Creative briefs, email variants, CRO copy, SOP updates, QA checklists.</span></div>
+            <div><b>Level 3: Execute with approval</b><span>Staging updates, scheduled reports, task creation, approved campaign prep.</span></div>
+            <div><b>Level 4: Autonomous routine</b><span>Only low-risk repeatable work with rollback rules and monitoring.</span></div>
+          </div>
+        </div>
+        <div class="approval">
+          <h3>Approval boundaries before anything goes live</h3>
+          <div class="approval-grid">
+            <div class="approval-card"><b>Money</b><span>Budget changes, bids, discount depth, purchase orders, and promo timing.</span></div>
+            <div class="approval-card"><b>Customer impact</b><span>Email/SMS sends, public support replies, refund policies, and loyalty changes.</span></div>
+            <div class="approval-card"><b>Brand and claims</b><span>Health claims, guarantees, product promises, UGC usage, and legal-sensitive copy.</span></div>
+            <div class="approval-card"><b>Live systems</b><span>Shopify theme publishing, Klaviyo flow activation, ad launch, and API write access.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-head" id="playbook">
+        <div>
+          <div class="eyebrow">The 10 AI wins most ecommerce brands miss</div>
+          <h2>Use these as implementation pages, not checklist questions.</h2>
+        </div>
+        <p>Filter by lane, then read the workflow. The optional pulse buttons are only there to help you choose what to implement first.</p>
+      </section>
+      <div class="filters" id="filters" role="group" aria-label="Playbook filters"></div>
+      <section class="wins" id="wins" aria-label="Ecommerce AI implementation wins"></section>
+
+      <section class="section-head" id="plan">
+        <div>
+          <div class="eyebrow">First implementation sprint</div>
+          <h2>Your first 7 days should produce one useful AI workflow, not a wish list.</h2>
+        </div>
+        <p>Pick one win from the playbook and run this sprint before connecting live systems or giving an agent write access.</p>
+      </section>
+      <section class="panel" aria-label="7-day AI implementation plan">
+        <div class="seven-day" id="sevenDay"></div>
+      </section>
+
+      <section class="cta" id="agenticos">
+        <div class="cta-copy">
+          <div class="eyebrow">Next step</div>
+          <h2>Turn the guide into a deployed ecommerce AI operating system.</h2>
+          <p>X Scale maps the first workflows, organizes the brand brain, connects the right tools, and helps AgenticOS implement the repeatable operating loops step by step.</p>
+        </div>
+        <div class="cta-panel">
+          <a class="button primary" href="https://calendly.com/devyn-thexscale/discovery-call">Book a discovery call</a>
+          <a class="button secondary" href="https://onboard.tryagenticos.com/">Start AgenticOS onboarding</a>
+          <a class="button secondary" href="https://thexscale.com/">Visit X Scale</a>
+        </div>
+      </section>
+      <div class="footer">X Scale | Ecommerce growth systems and custom AI agents | AgenticOS implementation path</div>
+    </main>
+  </div>
+
+  <div class="pdf-root" id="pdfRoot"></div>
 
   <script>
-    const sections = [
-      {
-        title: "Strategy and growth bottlenecks",
-        sub: "AI works best when it points at real constraints, not vague ideas.",
-        why: "This shows whether the brand has a clear operating target for AI.",
-        agent: "A growth agent can turn priorities into bottleneck maps, action plans, and test queues.",
-        quick: "Ask AI to turn the last 30 days of priorities into a bottleneck map with owners, expected impact, and next action.",
-        items: [
-          "Your team can name the top 3 growth bottlenecks this month.",
-          "You know whether each bottleneck is data, creative, offer, traffic, retention, or operations.",
-          "Weekly priorities are tied to measurable revenue or efficiency outcomes.",
-          "Your team has a clear test backlog for offers, ads, pages, emails, and operations.",
-          "Someone owns turning AI ideas into actually shipped workflows."
-        ]
-      },
-      {
-        title: "Data and reporting",
-        sub: "AI cannot make good decisions from messy or disconnected numbers.",
-        why: "This shows whether an agent could reason from trustworthy data.",
-        agent: "A reporting agent can summarize performance, flag anomalies, and prepare weekly decision briefs.",
-        quick: "Create a weekly AI-assisted scorecard that summarizes performance, flags anomalies, and suggests the next 3 decisions.",
-        items: [
-          "Your core ecommerce metrics are visible weekly: revenue, MER, CAC, AOV, CVR, repeat purchase, contribution margin.",
-          "Shopify, ad platforms, Klaviyo, and analytics are reviewed together instead of separately.",
-          "Your reporting identifies what changed, why it changed, and what to do next.",
-          "AI can safely summarize performance without hallucinating missing numbers.",
-          "Your team has a consistent weekly growth report format."
-        ]
-      },
-      {
-        title: "Offer and product intelligence",
-        sub: "Your best AI outputs should be grounded in real customer language.",
-        why: "This shows whether the brand has usable context for offer and positioning work.",
-        agent: "An offer agent can mine reviews, objections, FAQs, and competitor pages into new angles.",
-        quick: "Feed reviews, FAQs, and product pages into an AI workflow to extract the strongest claims, objections, and ad angles.",
-        items: [
-          "Your best-selling products have clear positioning, objections, benefits, and proof points documented.",
-          "Customer reviews are mined for hooks, objections, and product language.",
-          "Competitor offers are reviewed regularly.",
-          "AI is used to generate offer angles from real customer language.",
-          "Product information is organized so an AI agent can retrieve it accurately."
-        ]
-      },
-      {
-        title: "Creative and ads",
-        sub: "AI should accelerate creative learning, not just produce more random assets.",
-        why: "This shows whether creative testing can become a repeatable system.",
-        agent: "An acquisition agent can create briefs, scripts, prompt packs, and testing recommendations.",
-        quick: "Build a creative brief generator that turns product info, reviews, and past winners into 10 test-ready ad concepts.",
-        items: [
-          "You have a repeatable process for generating new ad concepts.",
-          "Winning ads are broken down into hooks, proof, objection handling, CTA, and format.",
-          "Creative testing is connected to actual performance data.",
-          "AI helps create briefs, scripts, image prompts, and iteration plans.",
-          "Your team can quickly turn winning customer language into new ad tests."
-        ]
-      },
-      {
-        title: "Landing pages and store experience",
-        sub: "The store should answer the questions your customers are already asking.",
-        why: "This shows whether AI can help improve conversion instead of only generating copy.",
-        agent: "A CRO agent can audit product pages, identify objections, and rank page tests.",
-        quick: "Run an AI page audit on your top product page using customer objections, product claims, and conversion data.",
-        items: [
-          "Your highest-traffic pages are audited for clarity, trust, speed, and conversion.",
-          "Product pages answer the top objections before checkout.",
-          "AI helps identify page gaps from reviews, support tickets, and competitor pages.",
-          "You have a backlog of CRO tests ranked by effort and expected impact.",
-          "Landing page copy can be updated without starting from scratch every time."
-        ]
-      },
-      {
-        title: "Email and SMS retention",
-        sub: "Retention is one of the fastest places to turn AI analysis into revenue lift.",
-        why: "This shows whether lifecycle marketing can be systemized.",
-        agent: "A retention agent can audit flows, draft campaigns, and recommend segments from behavior.",
-        quick: "Use AI to audit every core flow for missing objections, weak CTAs, personalization gaps, and outdated products.",
-        items: [
-          "Core Klaviyo flows are live: welcome, abandon cart, browse abandon, post-purchase, winback.",
-          "Email/SMS performance is reviewed weekly.",
-          "AI helps generate flow variations, subject lines, and campaign angles.",
-          "Segments are based on behavior, product interest, and customer stage.",
-          "Retention content is connected to product education and customer objections."
-        ]
-      },
-      {
-        title: "Customer support and voice of customer",
-        sub: "Support data is a growth asset when it feeds marketing and product decisions.",
-        why: "This shows whether the brand is learning from customer friction.",
-        agent: "A VOC agent can summarize support themes and convert them into copy, FAQ, product, and retention improvements.",
-        quick: "Summarize the last 100 support tickets into product issues, copy opportunities, FAQ updates, and retention risks.",
-        items: [
-          "Support tickets are categorized by theme.",
-          "Support trends are reviewed by marketing and product teams.",
-          "AI summarizes recurring customer issues and opportunities.",
-          "FAQs and product pages are updated from support insights.",
-          "Support data feeds creative, email, and product improvements."
-        ]
-      },
-      {
-        title: "Operations and team workflows",
-        sub: "AI leverage appears when repeatable tasks become clear workflows.",
-        why: "This shows whether there are clean workflows an agent can own or support.",
-        agent: "An ops agent can draft SOPs, update project trackers, summarize handoffs, and manage repeatable workflows.",
-        quick: "Make an automation backlog with task frequency, time cost, owner, risk level, and automation difficulty.",
-        items: [
-          "Repeatable tasks are documented.",
-          "Team handoffs are clear.",
-          "SOPs are current and easy to find.",
-          "AI is used to draft, update, or execute internal workflows.",
-          "There is a clear list of manual tasks that could become automations or agent workflows."
-        ]
-      },
-      {
-        title: "Tooling and account readiness",
-        sub: "AI systems fail when access, permissions, and source-of-truth tools are messy.",
-        why: "This shows whether the brand is operationally ready for connected AI.",
-        agent: "An implementation agent can track account access, setup blockers, and platform connection readiness.",
-        quick: "Audit every platform and mark who owns it, who has access, what integrations exist, and what is blocked.",
-        items: [
-          "Your team knows which tools are source of truth for data, docs, tasks, and customer communication.",
-          "API keys and platform permissions are organized safely.",
-          "Google Workspace, Shopify, Klaviyo, and ad accounts have proper admin/developer access.",
-          "AI tools are used through approved accounts, not random personal logins.",
-          "Sensitive credentials are not pasted into chats, docs, or prompts."
-        ]
-      },
-      {
-        title: "AgenticOS readiness",
-        sub: "The best agentic systems start with clear knowledge, permissions, and repeatable workflows.",
-        why: "This shows whether the brand is ready for a deployed agent, not just AI prompts.",
-        agent: "AgenticOS can help turn the first workflows into a connected Slack-first AI operating system.",
-        quick: "Pick one workflow where an AI agent could save time this week without touching money, customer data, or live store changes.",
-        items: [
-          "Your brand has enough organized knowledge for an AI agent to answer accurately.",
-          "Your team has 3-5 repeatable workflows that an agent could support.",
-          "Platform access can be safely granted through the right accounts.",
-          "There is a clear Slack or workspace channel where an agent could operate.",
-          "You can define what the agent is allowed to do, what requires approval, and what is off limits."
-        ]
-      }
-    ];
-
-    const sectionActions = [
-      {
-        input: "Last 30 days of priorities, top KPIs, current test backlog.",
-        run: "Ask AI to map the biggest bottlenecks and sort them by revenue impact, owner, and next action.",
-        output: "A one-page bottleneck map with 3 priorities.",
-        decide: "Which workflow should an agent support first?"
-      },
-      {
-        input: "Shopify, Klaviyo, ad platform, analytics, and margin snapshots.",
-        run: "Ask AI to summarize what changed, why it likely changed, and what decision is needed this week.",
-        output: "Weekly growth brief with anomalies and decisions.",
-        decide: "What metric needs a human decision before more tests?"
-      },
-      {
-        input: "Product pages, reviews, FAQs, support objections, competitor pages.",
-        run: "Ask AI to extract claims, objections, proof points, hooks, and offer angles.",
-        output: "Offer intelligence brief with best customer language.",
-        decide: "Which angle should feed creative, email, or page updates?"
-      },
-      {
-        input: "Recent winners, losers, reviews, product proof, and offer notes.",
-        run: "Ask AI to generate a ranked creative test queue with hooks, scripts, and why each test matters.",
-        output: "10 test-ready creative briefs.",
-        decide: "Which 3 concepts go into production first?"
-      },
-      {
-        input: "Top landing/product pages, analytics notes, reviews, FAQs, and competitor examples.",
-        run: "Ask AI to find conversion leaks and rank page fixes by expected impact and difficulty.",
-        output: "CRO issue map and page update checklist.",
-        decide: "Which change goes into staging, not live, first?"
-      },
-      {
-        input: "Klaviyo flow map, campaign performance, product objections, customer segments.",
-        run: "Ask AI to audit flows for missing education, weak CTAs, segment gaps, and outdated messaging.",
-        output: "Retention flow fix list and campaign ideas.",
-        decide: "Which money flow gets updated first?"
-      },
-      {
-        input: "Support tickets, chat logs, returns/refunds, FAQs, review themes.",
-        run: "Ask AI to summarize recurring friction and convert it into copy, FAQ, product, and retention fixes.",
-        output: "Voice-of-customer action list.",
-        decide: "Which issue is costing trust or conversion right now?"
-      },
-      {
-        input: "Recurring tasks, SOPs, project board, weekly updates, handoff notes.",
-        run: "Ask AI to identify repeated manual work and rank it by time saved, risk, and automation difficulty.",
-        output: "Automation backlog with safe first tasks.",
-        decide: "Which task can be drafted or summarized by an agent this week?"
-      },
-      {
-        input: "Platform list, owners, permissions, API keys status, source-of-truth docs.",
-        run: "Ask AI to create an access readiness tracker and flag blockers before connecting tools.",
-        output: "Platform access and safety checklist.",
-        decide: "What must be fixed before an agent touches live systems?"
-      },
-      {
-        input: "Brand brain, workflows, Slack channel, approval rules, platform access.",
-        run: "Ask AI to define one safe starter workflow for an agent and what needs approval.",
-        output: "AgenticOS starter workflow spec.",
-        decide: "What is allowed, what needs approval, and what is off limits?"
-      }
-    ];
-
-    const labData = {
-      acquisition: {
-        title: "Acquisition testing agent",
-        description: "Turns customer language, offer notes, and past winners into a ranked creative test queue.",
-        move: "Build the next 10 ad concepts.",
-        guardrail: "No live budget changes. No campaign edits. The agent prepares briefs and test logic for human approval.",
-        inputs: ["Product claims and objections", "Recent ad winners and losers", "Reviews, FAQs, and competitor angles"],
-        outputs: ["Creative brief pack", "Hook and script variations", "Ranked testing plan"]
-      },
-      retention: {
-        title: "Retention optimization agent",
-        description: "Audits Klaviyo flows and campaigns against customer stage, product education, and objection handling.",
-        move: "Audit the money flows first.",
-        guardrail: "No live sends. The agent drafts improvements, QA notes, and segment ideas before anything is published.",
-        inputs: ["Klaviyo flow map", "Top products and customer objections", "Recent email and SMS performance"],
-        outputs: ["Flow gap report", "Subject line and copy variants", "Segment and campaign ideas"]
-      },
-      store: {
-        title: "Store conversion agent",
-        description: "Compares product pages against customer questions, proof points, trust signals, and checkout friction.",
-        move: "Rank the top 5 page fixes.",
-        guardrail: "No live theme publishing. The agent creates staging recommendations and copy blocks for approval.",
-        inputs: ["Shopify product pages", "Reviews and support themes", "Analytics and conversion notes"],
-        outputs: ["CRO issue map", "Priority test backlog", "Page copy and FAQ updates"]
-      },
-      ops: {
-        title: "Operations agent",
-        description: "Turns repeated internal work into tracked workflows, status updates, SOPs, and handoff summaries.",
-        move: "Find the recurring manual work.",
-        guardrail: "No financial or customer-impacting actions at first. The agent organizes, drafts, and flags approvals.",
-        inputs: ["SOPs and project boards", "Team handoff notes", "Recurring weekly tasks"],
-        outputs: ["Automation backlog", "SOP cleanup list", "Weekly ops briefing"]
-      }
+    const links = {
+      call: "https://calendly.com/devyn-thexscale/discovery-call",
+      onboard: "https://onboard.tryagenticos.com/",
+      xscale: "https://thexscale.com/"
     };
 
-    const state = {};
-    const grid = document.getElementById("auditGrid");
-    const maxScore = sections.reduce((sum, section) => sum + section.items.length * 2, 0);
-    let gapsOnly = false;
+    const wins = [
+      {
+        lane: "Data",
+        title: "Weekly growth decision brief",
+        promise: "Turn disconnected metrics into a Monday decision memo your team can actually act on.",
+        breaks: "Teams debate dashboard screenshots, channels optimize in isolation, and the same performance questions repeat every week without a clear owner or next move.",
+        inputs: ["Shopify revenue, AOV, CVR, orders, refunds", "Meta, TikTok, Google, and Amazon spend snapshots", "Klaviyo revenue and flow performance", "Contribution margin targets and weekly team notes"],
+        workflow: "The agent compares 7-day and 30-day performance, detects deltas, ties anomalies to channel and store context, then drafts a decision brief with owner, risk, and next action.",
+        example: "MER is down 12% while store CVR is flat. CAC pressure is concentrated in Meta prospecting after three creative sets fatigued. Recommended action: cut the bottom 20% concepts from next production, keep spend stable until two new proof-led hooks are ready, and review new customer AOV before Friday.",
+        approval: "The agent can prepare the brief and task list. A human approves budget moves, campaign pauses, targets, and any finance-sensitive interpretation.",
+        automate: "A recurring Monday Slack brief, anomaly alerts, KPI owner tasks, and a decision log that AgenticOS can reference before the next sprint.",
+        prompt: "Using these Shopify, ad platform, Klaviyo, and margin snapshots, write a weekly ecommerce growth decision brief. Separate facts from assumptions, flag anomalies, name the owner for each decision, and list what requires human approval."
+      },
+      {
+        lane: "VOC",
+        title: "Voice-of-customer mining engine",
+        promise: "Convert reviews, tickets, surveys, and social comments into usable marketing intelligence.",
+        breaks: "Customer language stays trapped in support tools, creative teams invent hooks from memory, and product pages fail to answer the objections shoppers keep repeating.",
+        inputs: ["Recent reviews and review ratings", "Support tickets, chats, returns, and refund notes", "Post-purchase surveys and quiz answers", "Competitor review themes and FAQ gaps"],
+        workflow: "The agent clusters customer phrases by purchase driver, objection, emotional language, product confusion, proof request, and retention risk, then routes insights to creative, CRO, lifecycle, and product ops.",
+        example: "Top objection: customers believe the starter kit is complicated. Best language: 'I wanted something I could use before work without thinking.' Action: add a '5-minute morning setup' block to PDP, create two UGC scripts around ease, and add a welcome flow education email.",
+        approval: "Approve any claim, testimonial usage, medical or performance promise, and public-facing copy before it ships.",
+        automate: "Weekly VOC digest, creative hook bank, FAQ update queue, support-to-marketing routing, and a living brand language library.",
+        prompt: "Analyze these reviews, tickets, and survey answers. Extract purchase drivers, objections, exact customer phrases, missing proof, product confusion, and the top five marketing updates we should draft for approval."
+      },
+      {
+        lane: "Acquisition",
+        title: "Creative testing factory",
+        promise: "Move from random AI ad ideas to a ranked creative pipeline grounded in proof and performance.",
+        breaks: "Teams produce more assets without clearer hypotheses, winning ads are not deconstructed, and customer language never becomes a repeatable test system.",
+        inputs: ["Recent winning and losing ads", "Product claims, proof, demos, and constraints", "VOC themes and competitor angles", "Available UGC footage, creator notes, and format requirements"],
+        workflow: "The agent deconstructs winners into hook, proof, objection, offer, format, and CTA, generates briefs from real inputs, ranks them by hypothesis, and prepares scripts, shot lists, and testing notes.",
+        example: "Brief 1: 'Proof-first demo for skeptical first-time buyers.' Hook: 'I thought this was overhyped until I tried it for 7 mornings.' Format: creator mirror demo. KPI hypothesis: improves thumb-stop and checkout confidence for new customers.",
+        approval: "Humans approve final scripts, claims, creator direction, brand tone, budget, campaign settings, and launch timing.",
+        automate: "Creative brief generation, test queue maintenance, concept scoring, post-test learnings, and next-brief recommendations.",
+        prompt: "Using these winners, losers, reviews, and product notes, create ten test-ready ad briefs. For each, include hook, proof, objection handled, format, shot list, KPI hypothesis, and approval risks."
+      },
+      {
+        lane: "Offer",
+        title: "Offer and bundle intelligence",
+        promise: "Use AI to find better bundles, subscriptions, incentives, and positioning before more traffic is bought.",
+        breaks: "Brands keep pushing the same discount, miss attachment patterns, and fail to explain why the customer should buy a bundle or subscription now.",
+        inputs: ["Sales by SKU, variant, bundle, and cohort", "Gross margin, inventory, and fulfillment constraints", "Subscription churn and repeat purchase data", "Competitor bundles, reviews, objections, and promo history"],
+        workflow: "The agent evaluates attach rates, repeat behavior, margin room, objection patterns, and competitive positioning, then proposes offer tests with copy, risk notes, and measurement plan.",
+        example: "Bundle test: '30-day reset kit' for first-time buyers. Rationale: high repeat rate after SKU A plus support confusion around SKU B. Offer copy focuses on routine clarity, not discount depth. Measure AOV lift, refund rate, and subscription attach.",
+        approval: "Approve pricing, discounts, inventory commitments, subscription terms, guarantee language, and finance impact before launch.",
+        automate: "Offer test backlog, bundle intelligence reports, margin-aware promo suggestions, and launch checklists for approved offers.",
+        prompt: "Review these SKU sales, margins, inventory notes, subscription data, and customer objections. Recommend three offer or bundle tests with rationale, copy angle, risk, approval needs, and success metrics."
+      },
+      {
+        lane: "Store",
+        title: "Product page CRO agent",
+        promise: "Turn your product page into an objection-handling system instead of a static description.",
+        breaks: "High-intent shoppers leave with unanswered questions, trust proof is buried, and the page does not reflect what support and reviews already know.",
+        inputs: ["Top product page copy, screenshots, and analytics", "Reviews, support themes, FAQs, and return reasons", "Competitor pages and trust signals", "Current test backlog and brand guidelines"],
+        workflow: "The agent maps shopper objections to page sections, spots missing proof, drafts copy blocks, ranks fixes by impact and effort, and prepares a staging QA checklist.",
+        example: "Page gap: benefits are clear, but usage anxiety is unanswered. Add a 'How it fits your day' module above reviews, move guarantee closer to ATC, and add three FAQ answers from support language.",
+        approval: "Humans approve all live theme changes, claims, review usage, pricing blocks, guarantees, and visual hierarchy changes before publishing.",
+        automate: "Weekly PDP audit, page copy drafts, FAQ updates, staging checklist, and CRO test backlog tied to VOC and conversion data.",
+        prompt: "Audit this product page using these reviews, support tickets, FAQs, and analytics notes. Identify conversion leaks, missing proof, objection gaps, recommended copy blocks, and staging-only changes that need approval."
+      },
+      {
+        lane: "Retention",
+        title: "Lifecycle flow optimizer",
+        promise: "Use AI to improve the money flows in Klaviyo before writing another one-off campaign.",
+        breaks: "Welcome, cart, post-purchase, and winback flows drift out of date, segments stay shallow, and campaigns do not reinforce product education or repeat purchase behavior.",
+        inputs: ["Klaviyo flow map and recent performance", "Product lifecycle, replenishment timing, and offer calendar", "Customer objections, reviews, and support themes", "Segment rules, exclusions, discounts, and brand voice"],
+        workflow: "The agent audits each flow for missing education, weak CTAs, outdated products, segment gaps, QA risks, and cross-sell timing, then drafts improved email/SMS variants.",
+        example: "Abandoned cart gap: flow reminds but does not reduce anxiety. Add proof email between reminder and discount, include 'what happens after order' block, and suppress recent support escalations from promo-heavy sends.",
+        approval: "Approve sends, segment logic, discount usage, legal footer changes, SMS copy, product claims, and flow activation.",
+        automate: "Monthly flow audit, campaign angle queue, QA checklist, segment recommendations, and draft copy for approved lifecycle updates.",
+        prompt: "Audit these Klaviyo flows and performance notes. Find missing objections, weak education, outdated products, segment issues, QA risks, and draft improved flow messages for human approval."
+      },
+      {
+        lane: "Support",
+        title: "Customer support to revenue loop",
+        promise: "Turn support friction into fixes for conversion, retention, product, and operations.",
+        breaks: "Support handles the same issues repeatedly while marketing, product, and lifecycle teams never see the pattern until revenue or reviews suffer.",
+        inputs: ["Support tickets, macros, chat logs, and escalation tags", "Returns, refunds, delivery issues, and defect notes", "NPS, review themes, and cancellation reasons", "Current FAQ, policy, product, and post-purchase content"],
+        workflow: "The agent summarizes recurring friction, ranks themes by revenue and trust impact, proposes FAQ/page/flow/support macro updates, and assigns owners.",
+        example: "Issue: customers misunderstand delivery timing during promo weeks. Fix: update PDP shipping copy, add post-purchase expectation email, revise support macro, and flag ops when ticket volume spikes.",
+        approval: "Approve policy language, customer-facing support macros, refund guidance, shipping promises, and product issue communications.",
+        automate: "Support trend digest, FAQ update queue, macro draft review, retention risk alerts, and product/ops issue routing.",
+        prompt: "Summarize these support tickets and return notes. Rank recurring issues by trust, revenue, and operational impact. Recommend FAQ, page, flow, support macro, and product actions with approval requirements."
+      },
+      {
+        lane: "Ops",
+        title: "Inventory and demand signal brief",
+        promise: "Connect growth activity with inventory reality so AI recommendations do not create operational problems.",
+        breaks: "Marketing pushes products that are low on stock, promos collide with lead times, and teams discover inventory constraints after creative and lifecycle work is already in motion.",
+        inputs: ["Inventory levels, lead times, and reorder points", "Sales velocity by SKU and channel", "Promo calendar, launch calendar, and media plan", "Margin, fulfillment, and substitution rules"],
+        workflow: "The agent compares sales velocity, inventory risk, and growth plans, then drafts a demand signal brief with promo risks, product priorities, and decisions for ops and marketing.",
+        example: "SKU A has 16 days of cover at current velocity. Delay paid push by one week, shift email campaign to SKU B bundle, and approve reorder decision before launching the planned UGC creative.",
+        approval: "Humans approve purchase orders, promo timing, budget shifts, product substitutions, and customer-facing availability promises.",
+        automate: "Weekly demand brief, stockout risk alerts, campaign-product fit checks, and task routing between marketing and operations.",
+        prompt: "Using these inventory, sales velocity, promo calendar, and media plan notes, create a demand signal brief. Flag stockout risks, promo conflicts, product priorities, and decisions requiring approval."
+      },
+      {
+        lane: "Ops",
+        title: "Ops and SOP agent",
+        promise: "Make repeatable work visible enough that AI can draft, summarize, and eventually run parts of it.",
+        breaks: "Important work lives in Slack memory, SOPs go stale, handoffs are vague, and leadership wastes time asking for status instead of making decisions.",
+        inputs: ["SOPs, Looms, docs, and checklists", "Project boards, Slack decisions, and meeting notes", "Recurring weekly tasks and owners", "Quality standards, escalation rules, and approval paths"],
+        workflow: "The agent turns scattered notes into SOP updates, handoff briefs, QA checklists, weekly status summaries, and an automation backlog ranked by time saved and risk.",
+        example: "Weekly launch handoff now becomes a templated brief: assets ready, blockers, decisions needed, QA owner, next deadline, and links to the source docs.",
+        approval: "Approve process changes, owner changes, customer-impacting SOPs, financial workflows, and any automation that writes into core systems.",
+        automate: "SOP cleanup, status brief generation, handoff templates, recurring task routing, and workflow readiness scoring for AgenticOS.",
+        prompt: "Review these SOPs, project updates, meeting notes, and recurring tasks. Create an automation backlog ranked by time saved, frequency, risk, owner, and the safest first agent-supported workflow."
+      },
+      {
+        lane: "AgenticOS",
+        title: "AgenticOS readiness and access layer",
+        promise: "Define the first deployed agent workflow with clean context, permissions, and approval rules.",
+        breaks: "Brands paste credentials into chats, give AI vague jobs, skip source-of-truth setup, and then wonder why the outputs are unreliable or unsafe.",
+        inputs: ["Brand brain: products, proof, offers, rules, SOPs", "Platform owners, permissions, and API readiness", "Slack or workspace channel where the agent operates", "Workflow scope, approval rules, and off-limits actions"],
+        workflow: "X Scale maps the workflow, organizes context, defines access, builds the permission ladder, and uses AgenticOS to deploy the agent in a controlled operating environment.",
+        example: "Starter workflow: Monday growth brief agent. It reads approved snapshots, posts a decision memo in Slack, creates draft tasks, and waits for approval before any tool write action.",
+        approval: "Approve platform access, data scopes, write permissions, Slack channels, escalation paths, credential handling, and the exact actions the agent may take.",
+        automate: "Brand brain ingestion, workflow deployment, Slack-first operating loop, tool connection roadmap, monitoring, and continuous improvement cadence.",
+        prompt: "Design one starter AgenticOS workflow for this brand. Define inputs, source-of-truth tools, agent tasks, Slack operating channel, approval boundaries, off-limits actions, rollout steps, and what X Scale should automate next."
+      }
+    ];
 
-    function renderSections() {
-      grid.innerHTML = sections.map((section, sectionIndex) => `
-        <article class="audit-section" data-section="${sectionIndex}">
-          <header class="audit-head">
-            <div class="num">${sectionIndex + 1}</div>
+    const lanes = ["All", "Data", "VOC", "Acquisition", "Offer", "Store", "Retention", "Support", "Ops", "AgenticOS"];
+    const readinessLabels = ["Needs work", "Partly ready", "Agent-ready"];
+    const pulse = {};
+    let activeLane = "All";
+    let needsOnly = false;
+
+    const days = [
+      { day: "Day 1", title: "Choose one workflow", body: "Pick the lane with the clearest business impact and lowest live-system risk." },
+      { day: "Day 2", title: "Collect inputs", body: "Pull the exact docs, metrics, reviews, tickets, pages, and rules the agent needs." },
+      { day: "Day 3", title: "Run the first output", body: "Ask for a concrete deliverable: brief, audit, queue, memo, or SOP update." },
+      { day: "Day 4", title: "Review for truth", body: "Check numbers, claims, missing context, unsupported assumptions, and brand tone." },
+      { day: "Day 5", title: "Set approval rules", body: "Define what can be drafted, staged, routed, approved, or never touched." },
+      { day: "Day 6", title: "Turn it into a loop", body: "Create the recurring trigger, owner, input source, output format, and QA step." },
+      { day: "Day 7", title: "Map AgenticOS", body: "Decide what X Scale should connect, deploy, monitor, and improve next." }
+    ];
+
+    function renderFilters() {
+      document.getElementById("filters").innerHTML = lanes.map(lane => `
+        <button class="filter-btn${lane === activeLane ? " active" : ""}" type="button" data-lane="${lane}">${lane}</button>
+      `).join("");
+      document.querySelectorAll(".filter-btn").forEach(button => {
+        button.addEventListener("click", () => {
+          activeLane = button.dataset.lane;
+          renderFilters();
+          applyFilters();
+        });
+      });
+    }
+
+    function renderWins() {
+      document.getElementById("wins").innerHTML = wins.map((win, index) => `
+        <article class="win-card" data-index="${index}" data-lane="${win.lane}">
+          <header class="win-head">
+            <div class="win-num">${String(index + 1).padStart(2, "0")}</div>
             <div>
-              <h3>${section.title}</h3>
-              <div class="audit-sub">${section.sub}</div>
+              <h3>${win.title}</h3>
+              <p class="muted" style="margin:8px 0 0;">${win.promise}</p>
+              <div class="tag-row"><span class="tag">${win.lane}</span><span class="tag">Operator playbook</span></div>
             </div>
-            <div class="section-score">
-              <span id="sectionScore-${sectionIndex}">0 / ${section.items.length * 2}</span>
-              <div class="section-bar"><span id="sectionBar-${sectionIndex}"></span></div>
+            <div class="readiness">
+              <div class="readiness-label">Optional pulse</div>
+              <div class="ready-buttons" role="group" aria-label="Readiness for ${win.title}">
+                ${readinessLabels.map((label, value) => `
+                  <button class="ready-btn" data-index="${index}" data-value="${value}" type="button">${label}</button>
+                `).join("")}
+              </div>
             </div>
           </header>
-          <div class="audit-body">
-            <div class="items">
-              <div class="action-playbook print-only">
-                <div class="action-step"><b>Grab these inputs</b>${sectionActions[sectionIndex].input}</div>
-                <div class="action-step"><b>Run this AI task</b>${sectionActions[sectionIndex].run}</div>
-                <div class="action-step"><b>Useful output</b>${sectionActions[sectionIndex].output}</div>
-                <div class="action-step"><b>Decision to make</b>${sectionActions[sectionIndex].decide}</div>
-              </div>
-              <div class="signals-title print-only">Only check the signals that would block this move:</div>
-              ${section.items.map((item, itemIndex) => {
-                const key = `${sectionIndex}-${itemIndex}`;
-                return `
-                  <div class="audit-item${itemIndex >= 3 ? " print-secondary" : ""}" data-item="${key}">
-                    <div class="item-text">${item}</div>
-                    <div class="score-buttons" role="group" aria-label="Score ${item}">
-                      <button class="score-btn" data-score-key="${key}" data-score-value="0" type="button">0</button>
-                      <button class="score-btn" data-score-key="${key}" data-score-value="1" type="button">1</button>
-                      <button class="score-btn" data-score-key="${key}" data-score-value="2" type="button">2</button>
-                    </div>
-                  </div>
-                `;
-              }).join("")}
-              <div class="quick-print print-only"><b>Quick win:</b> ${section.quick}</div>
-              <div class="workshop-notes print-only">
-                <div class="note-box"><b>Evidence to check</b><div class="pdf-line"></div><div class="pdf-line"></div><div class="pdf-line"></div></div>
-                <div class="note-box"><b>First agent move</b><div class="pdf-line"></div><div class="pdf-line"></div><div class="pdf-line"></div></div>
-                <div class="note-box"><b>Approval boundary</b><div class="pdf-line"></div><div class="pdf-line"></div><div class="pdf-line"></div></div>
-              </div>
+          <div class="win-body">
+            <div class="workflow-grid">
+              <div class="play-box"><b>What breaks without this workflow</b><p>${win.breaks}</p></div>
+              <div class="play-box"><b>What inputs to collect</b><ul>${win.inputs.map(input => `<li>${input}</li>`).join("")}</ul></div>
+              <div class="play-box"><b>The exact AI/agent workflow</b><p>${win.workflow}</p></div>
+              <div class="play-box"><b>Approval boundary before live</b><p>${win.approval}</p></div>
             </div>
-            <aside class="side-note">
-              <div class="mini-label">Why this matters</div>
-              <strong>${section.why}</strong>
-              <p>${section.agent}</p>
-              <div class="mini-label">Quick win</div>
-              <p>${section.quick}</p>
-            </aside>
+            <div class="example">
+              <div class="example-output"><b>Example output/result</b><p>${win.example}</p></div>
+              <div class="example-output"><b>What X Scale/AgenticOS automates next</b><p>${win.automate}</p></div>
+              <div class="prompt-box"><b>Try this now</b><p>${win.prompt}</p></div>
+            </div>
           </div>
         </article>
       `).join("");
 
-      document.querySelectorAll(".score-btn").forEach(button => {
+      document.querySelectorAll(".ready-btn").forEach(button => {
         button.addEventListener("click", () => {
-          state[button.dataset.scoreKey] = Number(button.dataset.scoreValue);
-          updateScore();
+          pulse[button.dataset.index] = Number(button.dataset.value);
+          updatePulse();
         });
       });
+      updatePulse();
     }
 
-    function bandFor(percent) {
-      if (percent < 25) return {
-        title: "AI is scattered.",
-        note: "Start with one clear workflow, clean data, and safer account readiness.",
-        band: "Foundation lane"
-      };
-      if (percent < 50) return {
-        title: "Pieces exist, but they are not connected.",
-        note: "Your fastest lift is turning scattered AI use into a repeatable system.",
-        band: "Systems lane"
-      };
-      if (percent < 75) return {
-        title: "Strong foundation.",
-        note: "You likely have several workflows ready for agent support.",
-        band: "Agent-ready lane"
-      };
-      return {
-        title: "Advanced readiness.",
-        note: "You are ready to evaluate deeper AgenticOS workflows and cross-platform execution.",
-        band: "AgenticOS lane"
-      };
-    }
-
-    function updateScore() {
-      let total = 0;
-      let answered = 0;
-      const sectionScores = sections.map((section, sectionIndex) => {
-        let score = 0;
-        section.items.forEach((_, itemIndex) => {
-          const key = `${sectionIndex}-${itemIndex}`;
-          if (state[key] !== undefined) answered += 1;
-          score += state[key] || 0;
-          const item = document.querySelector(`[data-item="${key}"]`);
-          const selectedValue = state[key];
-          if (item) {
-            item.querySelectorAll(".score-btn").forEach(button => {
-              button.classList.toggle("selected", Number(button.dataset.scoreValue) === selectedValue);
-            });
-            item.classList.toggle("hidden-gap", gapsOnly && selectedValue === 2);
-          }
-        });
-        total += score;
-        const max = section.items.length * 2;
-        const percent = max ? Math.round((score / max) * 100) : 0;
-        document.getElementById(`sectionScore-${sectionIndex}`).textContent = `${score} / ${max}`;
-        document.getElementById(`sectionBar-${sectionIndex}`).style.width = `${percent}%`;
-        return { index: sectionIndex, title: section.title, score, max, percent };
-      });
-
-      const percent = Math.round((total / maxScore) * 100);
-      const band = bandFor(percent);
-      document.getElementById("scoreNumber").textContent = total;
-      document.getElementById("meterFill").style.width = `${percent}%`;
-      document.getElementById("heroMeter").style.width = `${percent}%`;
-      document.getElementById("heroScore").textContent = `${percent}%`;
-      document.getElementById("heroBand").textContent = band.band;
-      document.getElementById("scoreTitle").textContent = band.title;
-      document.getElementById("scoreNote").textContent = `${band.note} ${answered}/50 items scored.`;
-      document.getElementById("resultHeading").textContent = band.title;
-      document.getElementById("resultCopy").textContent = band.note;
-
-      const priorities = sectionScores
-        .slice()
-        .sort((a, b) => a.percent - b.percent)
-        .slice(0, 3);
-      document.getElementById("priorityList").innerHTML = priorities.map((p, i) => `
-        <div class="priority">
-          <span>${i + 1}. ${p.title}</span>
-          <strong>${p.score}/${p.max}</strong>
-        </div>
+    function renderDays() {
+      document.getElementById("sevenDay").innerHTML = days.map(day => `
+        <div class="day"><b>${day.day}</b><span>${day.title}</span><p>${day.body}</p></div>
       `).join("");
     }
 
-    function setLab(lane) {
-      const data = labData[lane];
-      if (!data) return;
-      document.querySelectorAll(".lab-btn").forEach(button => {
-        button.classList.toggle("active", button.dataset.lab === lane);
+    function applyFilters() {
+      document.querySelectorAll(".win-card").forEach(card => {
+        const laneMatch = activeLane === "All" || card.dataset.lane === activeLane;
+        const value = pulse[card.dataset.index];
+        const needsMatch = !needsOnly || value === undefined || value < 2;
+        card.classList.toggle("hidden", !(laneMatch && needsMatch));
       });
-      document.getElementById("labTitle").textContent = data.title;
-      document.getElementById("labDescription").textContent = data.description;
-      document.getElementById("labMove").textContent = data.move;
-      document.getElementById("labGuardrail").textContent = data.guardrail;
-      document.getElementById("labInputs").innerHTML = data.inputs.map(item => `<div class="lab-pill">${item}</div>`).join("");
-      document.getElementById("labOutput").innerHTML = data.outputs.map(item => `<div class="lab-pill">${item}</div>`).join("");
     }
 
-    document.getElementById("toggleGaps").addEventListener("click", () => {
-      gapsOnly = !gapsOnly;
-      document.getElementById("toggleGaps").classList.toggle("active", gapsOnly);
-      document.getElementById("toggleGaps").textContent = gapsOnly ? "Show all items" : "Show only gaps";
-      updateScore();
+    function updatePulse() {
+      let marked = 0;
+      let ready = 0;
+      let partial = 0;
+      Object.entries(pulse).forEach(([, value]) => {
+        marked += 1;
+        if (value === 2) ready += 1;
+        if (value === 1) partial += 1;
+      });
+
+      document.querySelectorAll(".ready-btn").forEach(button => {
+        const selected = pulse[button.dataset.index] === Number(button.dataset.value);
+        button.classList.toggle("selected", selected);
+      });
+
+      const percent = Math.round((ready / wins.length) * 100);
+      document.getElementById("pulseNumber").textContent = `${ready}/10`;
+      document.getElementById("pulseMeter").style.width = `${percent}%`;
+
+      if (!marked) {
+        document.getElementById("pulseTitle").textContent = "Optional readiness pulse";
+        document.getElementById("pulseNote").textContent = "Read the workflows first. Mark lanes only when you want a prioritization view.";
+      } else if (ready < 3) {
+        document.getElementById("pulseTitle").textContent = "Start with one safe workflow";
+        document.getElementById("pulseNote").textContent = `${ready} agent-ready lanes and ${partial} partly ready lanes marked. Choose one workflow that can start as analysis or draft work.`;
+      } else if (ready < 7) {
+        document.getElementById("pulseTitle").textContent = "You have several implementation candidates";
+        document.getElementById("pulseNote").textContent = `${ready} lanes look agent-ready. Prioritize by revenue impact, frequency, input quality, and risk.`;
+      } else {
+        document.getElementById("pulseTitle").textContent = "You are ready for a connected AgenticOS roadmap";
+        document.getElementById("pulseNote").textContent = `${ready} lanes look ready. Map permissions, monitoring, and rollout order before granting tool write access.`;
+      }
+      applyFilters();
+    }
+
+    function renderPdf() {
+      const pdf = document.getElementById("pdfRoot");
+      pdf.innerHTML = `
+        <section class="pdf-page pdf-cover">
+          <img src="xscale-ai-audit-hero-command-center.png" alt="" />
+          <div class="pdf-cover-inner">
+            <div class="pdf-kicker">X Scale ecommerce AI guide</div>
+            <h1>Find the fastest AI wins inside your ecommerce brand.</h1>
+            <p>A strategic guide and operator playbook for turning repeatable growth work into approval-first AI workflows that X Scale and AgenticOS can deploy step by step.</p>
+            <div class="pdf-cover-row">
+              <div class="pdf-cover-card"><b>Educational</b><span>Learn what the agent actually does and why it matters.</span></div>
+              <div class="pdf-cover-card"><b>Actionable</b><span>Collect inputs, run the workflow, review the output.</span></div>
+              <div class="pdf-cover-card"><b>Approval-first</b><span>Know what can be automated and what stays human approved.</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="pdf-page pdf-sheet">
+          <div class="pdf-kicker">Operating model</div>
+          <h2>Do not add AI everywhere. Build one useful workflow loop.</h2>
+          <p>The goal is a connected operating system where the agent knows the brand, uses approved inputs, prepares useful work, and respects boundaries before anything touches customers, money, claims, or live systems.</p>
+          <div class="pdf-grid-4">
+            <div class="pdf-system-card"><b>1. Pick a real bottleneck</b><span>Revenue, speed, decision quality, customer friction, or operations drag.</span></div>
+            <div class="pdf-system-card"><b>2. Collect trusted inputs</b><span>Metrics, product docs, reviews, support tickets, SOPs, and platform context.</span></div>
+            <div class="pdf-system-card"><b>3. Run the agent workflow</b><span>Brief, audit, summarize, draft, rank, QA, or route work for approval.</span></div>
+            <div class="pdf-system-card"><b>4. Automate the loop</b><span>Recurring trigger, owner, QA, approval path, monitoring, and next action.</span></div>
+          </div>
+          <div class="pdf-grid-4">
+            <div class="pdf-system-card"><b>Read and summarize</b><span>Safest first move: reports, VOC, support themes, page gaps.</span></div>
+            <div class="pdf-system-card"><b>Draft and prepare</b><span>Briefs, copy, checklists, test queues, SOPs, and decision memos.</span></div>
+            <div class="pdf-system-card"><b>Execute with approval</b><span>Staging updates, tasks, approved sends, and approved tool changes.</span></div>
+            <div class="pdf-system-card"><b>Autonomous routine</b><span>Only low-risk work with monitoring, logs, and rollback rules.</span></div>
+          </div>
+          <div class="pdf-two-col">
+            <div class="pdf-rich-card">
+              <h3>Priority filter</h3>
+              <ul>
+                <li>Impact: would this improve revenue, speed, accuracy, or customer experience?</li>
+                <li>Frequency: does it happen weekly or daily enough for an agent to matter?</li>
+                <li>Input quality: does the agent have trustworthy data, examples, and rules?</li>
+                <li>Risk: can it start as analysis, draft work, or staging before live changes?</li>
+              </ul>
+            </div>
+            <div class="pdf-rich-card">
+              <h3>What good looks like</h3>
+              <ul>
+                <li>One named workflow with a recurring trigger and owner.</li>
+                <li>One approved output format the team will actually review.</li>
+                <li>Clear approval boundaries for money, customers, claims, and live systems.</li>
+                <li>A next-step automation path X Scale/AgenticOS can deploy and monitor.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="pdf-footer">X Scale | AgenticOS implementation path | ${links.xscale}</div>
+        </section>
+
+        ${wins.map((win, index) => `
+          <section class="pdf-page pdf-win">
+            <header class="pdf-win-head">
+              <div class="pdf-win-num">${index + 1}</div>
+              <div>
+                <div class="pdf-kicker">${win.lane} AI win</div>
+                <h2>${win.title}</h2>
+                <div class="pdf-win-sub">${win.promise}</div>
+              </div>
+            </header>
+            <div class="pdf-win-body">
+              <div class="pdf-box"><b>What breaks without it</b><span>${win.breaks}</span></div>
+              <div class="pdf-box"><b>Inputs to collect</b><ul>${win.inputs.map(input => `<li>${input}</li>`).join("")}</ul></div>
+              <div class="pdf-box"><b>Exact agent workflow</b><span>${win.workflow}</span></div>
+              <div class="pdf-box"><b>Approval boundary</b><span>${win.approval}</span></div>
+              <div class="pdf-example"><b>Example output/result</b><span>${win.example}</span></div>
+              <div class="pdf-box"><b>X Scale/AgenticOS automates next</b><span>${win.automate}</span></div>
+              <div class="pdf-box"><b>Try this prompt</b><span>${win.prompt}</span></div>
+            </div>
+          </section>
+        `).join("")}
+
+        <section class="pdf-page pdf-sheet">
+          <div class="pdf-kicker">First sprint</div>
+          <h2>Your first 7 days should produce one working AI workflow.</h2>
+          <p>Pick one implementation win and use this sprint to prove value before connecting live tools or giving the agent write access.</p>
+          <div class="pdf-plan-grid">
+            ${days.map(day => `<div class="pdf-day"><b>${day.day}</b><span>${day.title}</span><p>${day.body}</p></div>`).join("")}
+          </div>
+          <div class="pdf-spec-grid">
+            <div class="pdf-spec-card">
+              <h3>Workflow spec</h3>
+              <ul>
+                <li>Workflow name, owner, trigger, and desired output.</li>
+                <li>Required inputs and source-of-truth tools.</li>
+                <li>What a useful first result should include.</li>
+              </ul>
+            </div>
+            <div class="pdf-spec-card">
+              <h3>Approval spec</h3>
+              <ul>
+                <li>What the agent may read, draft, stage, or route.</li>
+                <li>What requires approval before going live.</li>
+                <li>What is completely off limits.</li>
+              </ul>
+            </div>
+            <div class="pdf-spec-card">
+              <h3>Deployment spec</h3>
+              <ul>
+                <li>Slack channel or workspace where the agent operates.</li>
+                <li>Platform access needed for the first rollout.</li>
+                <li>Monitoring, rollback, and improvement cadence.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="pdf-cta">
+            <div class="pdf-kicker">Implementation help</div>
+            <h2>Want X Scale to build this operating system with you?</h2>
+            <p>Book a discovery call: <a href="${links.call}">${links.call}</a></p>
+            <p>Start AgenticOS onboarding: <a href="${links.onboard}">${links.onboard}</a></p>
+            <p>Learn more about X Scale: <a href="${links.xscale}">${links.xscale}</a></p>
+          </div>
+          <div class="pdf-footer">Prepared by X Scale for ecommerce and consumer brands.</div>
+        </section>
+      `;
+    }
+
+    document.getElementById("showNeeds").addEventListener("click", () => {
+      needsOnly = !needsOnly;
+      document.getElementById("showNeeds").classList.toggle("active", needsOnly);
+      document.getElementById("showNeeds").textContent = needsOnly ? "Show all lanes" : "Show needs work";
+      applyFilters();
     });
-    document.getElementById("resetBtn").addEventListener("click", () => {
-      Object.keys(state).forEach(key => delete state[key]);
-      gapsOnly = false;
-      document.getElementById("toggleGaps").classList.remove("active");
-      document.getElementById("toggleGaps").textContent = "Show only gaps";
-      updateScore();
+    document.getElementById("resetPulse").addEventListener("click", () => {
+      Object.keys(pulse).forEach(key => delete pulse[key]);
+      needsOnly = false;
+      document.getElementById("showNeeds").classList.remove("active");
+      document.getElementById("showNeeds").textContent = "Show needs work";
+      updatePulse();
     });
-    document.getElementById("printBtn2").addEventListener("click", () => window.print());
-    document.querySelectorAll(".lab-btn").forEach(button => {
-      button.addEventListener("click", () => setLab(button.dataset.lab));
-    });
-    setLab("acquisition");
-    renderSections();
-    updateScore();
+    document.getElementById("printGuide").addEventListener("click", () => window.print());
+
+    renderFilters();
+    renderWins();
+    renderDays();
+    renderPdf();
   </script>
 </body>
 </html>
