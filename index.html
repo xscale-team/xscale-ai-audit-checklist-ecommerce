@@ -875,6 +875,9 @@
         padding: 18px;
         background: #ffffff;
       }
+      .pdf-system {
+        display: none !important;
+      }
       .pdf-workbook h2,
       .pdf-system h2,
       .pdf-canvas h2 {
@@ -951,6 +954,23 @@
         margin: 0 0 8px;
         font-size: 18px;
       }
+      .pdf-action-banner {
+        margin-top: 12px;
+        border-radius: 16px;
+        padding: 15px;
+        color: #fff;
+        background: linear-gradient(135deg, #050816, #172554 60%, #2563eb);
+      }
+      .pdf-action-banner b {
+        display: block;
+        font-size: 18px;
+        margin-bottom: 5px;
+      }
+      .pdf-action-banner span {
+        display: block;
+        color: rgba(255,255,255,.72);
+        font-size: 11px;
+      }
       .pdf-mini-row {
         display: grid;
         grid-template-columns: 92px 1fr;
@@ -978,6 +998,24 @@
         display: block;
         color: #2563eb;
         margin-bottom: 2px;
+      }
+      .pdf-prompt-box {
+        margin-top: 12px;
+        border: 1px solid #bfdbfe;
+        border-radius: 14px;
+        background: #f8fbff;
+        padding: 12px;
+      }
+      .pdf-prompt-box h3 {
+        margin: 0 0 8px;
+        color: #0f172a;
+        font-size: 18px;
+      }
+      .pdf-prompt-box p {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        color: #334155;
+        font-size: 10px;
+        line-height: 1.5;
       }
       .pdf-line {
         border-bottom: 1px solid #b8c9e4;
@@ -1026,11 +1064,14 @@
       }
       .audit-item {
         grid-template-columns: 24px 1fr;
-        padding: 9px 0;
+        padding: 8px 0;
         border: 0;
         border-bottom: 1px solid #e3ebf7;
         border-radius: 0;
         background: #ffffff;
+      }
+      .audit-item.print-secondary {
+        display: none;
       }
       .audit-item:before {
         content: "";
@@ -1047,26 +1088,39 @@
         display: none !important;
       }
       .lane-rubric {
-        display: grid !important;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 8px;
-        margin: 2px 0 8px;
+        display: none !important;
       }
-      .rubric-box {
+      .action-playbook {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin: 0 0 10px;
+      }
+      .action-step {
         border: 1px solid #dbe7f7;
         background: #eef5ff;
         border-radius: 12px;
-        padding: 9px;
+        padding: 10px;
         color: #4b5c75;
         font-size: 10px;
       }
-      .rubric-box b {
+      .action-step b {
         color: #2563eb;
         display: block;
-        font-size: 18px;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: .08em;
+        margin-bottom: 4px;
+      }
+      .signals-title {
+        display: block !important;
+        margin: 7px 0 2px;
+        color: #0f172a;
+        font-size: 12px;
+        font-weight: 900;
       }
       .side-note {
-        display: block !important;
+        display: none !important;
         box-shadow: none;
         border-radius: 14px;
         padding: 12px;
@@ -1232,14 +1286,15 @@
 
     <section class="pdf-workbook pdf-only" aria-label="PDF workbook guide">
       <div class="eyebrow">Audit workbook</div>
-      <h2>Use this as a 45-minute AI growth workshop.</h2>
-      <p>This PDF is built to be marked up. Circle gaps, write evidence, pick the safest first workflow, then use the final canvas to decide what should become an AgenticOS implementation sprint.</p>
+      <h2>Do not score everything first. Find one useful AI move.</h2>
+      <p>This PDF is meant to be used in a working session. Pick one lane, gather the inputs, run the starter task, then decide what gets shipped, staged, or handed to AgenticOS.</p>
       <div class="pdf-card-grid">
-        <div class="pdf-card"><b>1. Mark reality</b><span>Use the checkboxes to capture what is actually in place today.</span></div>
-        <div class="pdf-card"><b>2. Capture evidence</b><span>Write the doc, dashboard, platform, or person that proves each answer.</span></div>
-        <div class="pdf-card"><b>3. Pick three gaps</b><span>Choose the biggest blockers to revenue, speed, or decision quality.</span></div>
-        <div class="pdf-card"><b>4. Define the agent lane</b><span>Decide what the agent can draft, analyze, or prepare before human approval.</span></div>
+        <div class="pdf-card"><b>1. Pick a lane</b><span>Choose the bottleneck that matters this week: revenue, speed, decision quality, or ops drag.</span></div>
+        <div class="pdf-card"><b>2. Grab inputs</b><span>Pull the docs, numbers, reviews, pages, flows, or tasks the agent needs.</span></div>
+        <div class="pdf-card"><b>3. Run the move</b><span>Ask for a concrete output: briefs, gaps, test plan, page fixes, or report.</span></div>
+        <div class="pdf-card"><b>4. Decide next</b><span>Mark what to ship now, what needs approval, and what belongs in AgenticOS.</span></div>
       </div>
+      <div class="pdf-action-banner"><b>The win: leave with one agent-ready workflow.</b><span>Not ten vague AI ideas. One workflow with inputs, output, owner, approval boundary, and next action.</span></div>
     </section>
 
     <section class="pdf-system pdf-only" aria-label="Agentic operating system map">
@@ -1281,6 +1336,10 @@
             <div><b>Level 4: Autonomous routine</b>Only for low-risk repeatable tasks with clear rollback rules.</div>
           </div>
         </div>
+      </div>
+      <div class="pdf-prompt-box">
+        <h3>Copy/paste starter prompt</h3>
+        <p>Act as my ecommerce AI growth operator. I am working on: [lane]. Using these inputs: [paste docs, metrics, reviews, links, or notes], produce: [desired output]. Do not recommend live changes unless you clearly label them as requiring approval. Give me: 1. the biggest gaps, 2. the fastest safe move, 3. the exact next three actions, 4. what data is missing, and 5. what should become an AgenticOS workflow.</p>
       </div>
     </section>
 
@@ -1502,6 +1561,69 @@
       }
     ];
 
+    const sectionActions = [
+      {
+        input: "Last 30 days of priorities, top KPIs, current test backlog.",
+        run: "Ask AI to map the biggest bottlenecks and sort them by revenue impact, owner, and next action.",
+        output: "A one-page bottleneck map with 3 priorities.",
+        decide: "Which workflow should an agent support first?"
+      },
+      {
+        input: "Shopify, Klaviyo, ad platform, analytics, and margin snapshots.",
+        run: "Ask AI to summarize what changed, why it likely changed, and what decision is needed this week.",
+        output: "Weekly growth brief with anomalies and decisions.",
+        decide: "What metric needs a human decision before more tests?"
+      },
+      {
+        input: "Product pages, reviews, FAQs, support objections, competitor pages.",
+        run: "Ask AI to extract claims, objections, proof points, hooks, and offer angles.",
+        output: "Offer intelligence brief with best customer language.",
+        decide: "Which angle should feed creative, email, or page updates?"
+      },
+      {
+        input: "Recent winners, losers, reviews, product proof, and offer notes.",
+        run: "Ask AI to generate a ranked creative test queue with hooks, scripts, and why each test matters.",
+        output: "10 test-ready creative briefs.",
+        decide: "Which 3 concepts go into production first?"
+      },
+      {
+        input: "Top landing/product pages, analytics notes, reviews, FAQs, and competitor examples.",
+        run: "Ask AI to find conversion leaks and rank page fixes by expected impact and difficulty.",
+        output: "CRO issue map and page update checklist.",
+        decide: "Which change goes into staging, not live, first?"
+      },
+      {
+        input: "Klaviyo flow map, campaign performance, product objections, customer segments.",
+        run: "Ask AI to audit flows for missing education, weak CTAs, segment gaps, and outdated messaging.",
+        output: "Retention flow fix list and campaign ideas.",
+        decide: "Which money flow gets updated first?"
+      },
+      {
+        input: "Support tickets, chat logs, returns/refunds, FAQs, review themes.",
+        run: "Ask AI to summarize recurring friction and convert it into copy, FAQ, product, and retention fixes.",
+        output: "Voice-of-customer action list.",
+        decide: "Which issue is costing trust or conversion right now?"
+      },
+      {
+        input: "Recurring tasks, SOPs, project board, weekly updates, handoff notes.",
+        run: "Ask AI to identify repeated manual work and rank it by time saved, risk, and automation difficulty.",
+        output: "Automation backlog with safe first tasks.",
+        decide: "Which task can be drafted or summarized by an agent this week?"
+      },
+      {
+        input: "Platform list, owners, permissions, API keys status, source-of-truth docs.",
+        run: "Ask AI to create an access readiness tracker and flag blockers before connecting tools.",
+        output: "Platform access and safety checklist.",
+        decide: "What must be fixed before an agent touches live systems?"
+      },
+      {
+        input: "Brand brain, workflows, Slack channel, approval rules, platform access.",
+        run: "Ask AI to define one safe starter workflow for an agent and what needs approval.",
+        output: "AgenticOS starter workflow spec.",
+        decide: "What is allowed, what needs approval, and what is off limits?"
+      }
+    ];
+
     const labData = {
       acquisition: {
         title: "Acquisition testing agent",
@@ -1558,15 +1680,17 @@
           </header>
           <div class="audit-body">
             <div class="items">
-              <div class="lane-rubric print-only">
-                <div class="rubric-box"><b>0</b>Not reliable yet. Needs cleanup before an agent should depend on it.</div>
-                <div class="rubric-box"><b>1</b>Partially usable. Agent can help draft, summarize, or organize.</div>
-                <div class="rubric-box"><b>2</b>Working consistently. Ready for deeper workflow automation.</div>
+              <div class="action-playbook print-only">
+                <div class="action-step"><b>Grab these inputs</b>${sectionActions[sectionIndex].input}</div>
+                <div class="action-step"><b>Run this AI task</b>${sectionActions[sectionIndex].run}</div>
+                <div class="action-step"><b>Useful output</b>${sectionActions[sectionIndex].output}</div>
+                <div class="action-step"><b>Decision to make</b>${sectionActions[sectionIndex].decide}</div>
               </div>
+              <div class="signals-title print-only">Only check the signals that would block this move:</div>
               ${section.items.map((item, itemIndex) => {
                 const key = `${sectionIndex}-${itemIndex}`;
                 return `
-                  <div class="audit-item" data-item="${key}">
+                  <div class="audit-item${itemIndex >= 3 ? " print-secondary" : ""}" data-item="${key}">
                     <div class="item-text">${item}</div>
                     <div class="score-buttons" role="group" aria-label="Score ${item}">
                       <button class="score-btn" data-score-key="${key}" data-score-value="0" type="button">0</button>
